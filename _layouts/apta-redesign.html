@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>{{ page.title }} | Apta Empresarial</title>
 <link rel="stylesheet" href="/assets/css/apta-redesign.css">
+<script defer src="/assets/js/apta.js"></script>
 </head>
 <body id="top">
 <header>
@@ -25,5 +26,19 @@
 <a href="{{ page.policy }}">{{ page.privacy }}</a>
 <a href="#top">{{ page.back }} ↑</a>
 </footer>
+<button type="button" class="launch" aria-haspopup="dialog" aria-label="{{ page.hanna }}">
+<svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7"><path d="M4 18V22L10 19H18Q22 19 22 15V7Q22 3 18 3H6Q2 3 2 7V15Q2 17 4 18Z"/><path d="M7 9H17M7 13H14"/></svg>Hanna</button>
+<dialog aria-label="{{ page.hanna }}">
+<div class="ribbon"><button type="button" class="close" aria-label="{{ page.close }}">×</button><strong>{{ page.hanna }}</strong></div>
+<div class="options">
+<b>{{ page.mode }}</b>
+<p>{{ page.warning }}</p>
+<a href="{{ page.home }}#solutions">{{ page.solutions }} →</a>
+<a href="{{ page.advice }}#diagnosis">{{ page.diagnostic }} →</a>
+<a href="mailto:{{ site.email }}">{{ page.human }} ↗</a>
+<small>{{ site.email }}</small>
+<a href="{{ page.policy }}">{{ page.privacy }}</a>
+</div>
+</dialog>
 </body>
 </html>
