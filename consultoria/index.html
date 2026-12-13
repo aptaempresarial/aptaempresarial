@@ -58,31 +58,4 @@ human: "Falar com a equipe por e-mail"
 <section id="diagnosis">
 <h2>Diagnóstico Empresarial Inicial</h2>{% if site.apta_tally_active == true %}
 <iframe loading="lazy" title="{{ page.diagnostic }}" width="100%" height="960" style="border:0" referrerpolicy="no-referrer" src="https://tally.so/embed/YjZ9lJ?hideTitle=1"></iframe>
-{% else %}<p>Prévia sem envio. Use dados fictícios. Não inclua informações confidenciais. * Campo obrigatório.</p><form autocomplete="off" novalidate inert><progress max="4" value="1" aria-label="Diagnóstico empresarial"></progress><output aria-live="polite"></output>
-<fieldset><legend>Sobre você</legend>
-<label>Nome completo *<input type="text" name="name" required maxlength="160"></label>
-<label>Email *<input type="email" name="email" required maxlength="160"></label>
-<label>Cargo ou função *<input type="text" name="role" required maxlength="160"></label>
-<label>Telefone ou WhatsApp<input type="tel" name="phone" maxlength="160"></label>
-<label>País de atuação *<input type="text" name="country" required maxlength="160"></label></fieldset>
-<fieldset><legend>Sobre sua empresa</legend>
-<label>Nome da empresa *<input type="text" name="company" required maxlength="160"></label>
-<label>Segmento *<input type="text" name="sector" required maxlength="160"></label>
-<label>Site ou rede social<input type="text" name="web" maxlength="160"></label>
-<label>Colaboradores<input type="number" name="staff" maxlength="160"></label>
-<label>Faixa de faturamento anual e moeda (ex. BRL 1–2 milhões)<input type="text" name="revenue" maxlength="160"></label>
-<label>Estágio *<select name="stage" required><option value="">—</option><option value="0">Estruturação inicial</option><option value="1">Crescimento</option><option value="2">Consolidação</option><option value="3">Reestruturação</option><option value="4">Ainda em avaliação</option></select></label></fieldset>
-<fieldset><legend>Suas necessidades</legend>
-<label class="check"><input type="checkbox" name="needs" value="0" >Estratégia empresarial</label>
-<label class="check"><input type="checkbox" name="needs" value="1" >Gestão e inteligência financeira</label>
-<label class="check"><input type="checkbox" name="needs" value="2" >Organização e eficiência de processos</label>
-<label class="check"><input type="checkbox" name="needs" value="3" >Desenvolvimento como empresário</label>
-<label class="check"><input type="checkbox" name="needs" value="4" >Governança e alinhamento de interesses</label>
-<label class="check"><input type="checkbox" name="needs" value="5" >Tecnologia e automação</label>
-<label class="check"><input type="checkbox" name="needs" value="6" >Crescimento e expansão</label>
-<label class="check"><input type="checkbox" name="needs" value="7" >Ainda não identifiquei minhas necessidades</label>
-<label>O que motivou você a buscar uma consultoria neste momento?<textarea name="why" maxlength="1000"></textarea></label></fieldset>
-<fieldset><legend>Sobre o futuro</legend>
-<label>Se pudesse transformar um aspecto da sua empresa nos próximos 12 meses, qual seria?<textarea name="goal" maxlength="1000"></textarea></label>
-<label>Como nos conheceu?<select name="source"><option value="">—</option><option value="0">Instagram — Sara Cargnin Advisory</option><option value="1">LinkedIn</option><option value="2">Google</option><option value="3">Indicação</option><option value="4">Site ou conteúdo da Apta</option><option value="5">Outros</option></select></label><a class="more" href="/privacidade/">Privacidade →</a>
-<label class="check"><input type="checkbox" name="consent" value="yes" required>Li o aviso e concordo com o uso das respostas para análise inicial e contato pela Apta. *</label></fieldset><button type="button" class="prev">Voltar</button><button type="submit" class="btn">Avançar</button><button type="reset">Limpar</button><p role="status"></p></form><noscript>Ative JavaScript ou use o e-mail.</noscript>{% endif %}<a class="btn" href="mailto:contato@aptaempresarial.com.br">Fale com a Apta →</a></section>
+{% else %}<p>Inicie seu diagnóstico conversando com nossa equipe. Vamos compreender as necessidades da sua empresa e orientar os próximos passos.</p><a class="btn" href="https://wa.me/5547991207077">Conversar pelo WhatsApp →</a> {% endif %}<a class="btn" href="mailto:contato@aptaempresarial.com.br">Fale com a Apta →</a></section>
