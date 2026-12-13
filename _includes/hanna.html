@@ -24,39 +24,32 @@ button:focus-visible{outline-color:#ffda85}
 'use strict';
 const en=document.documentElement.lang==='en';
 const pick=(pt,english)=>en?english:pt;
-const answers=Object.freeze({
- hello:pick('Olá! O que você quer melhorar na sua empresa? Posso explicar os serviços, a metodologia ou o diagnóstico.','Hello! What would you like to improve in your business? Ask me about services, our approach or the assessment.'),
- services:pick('A Apta atua em duas frentes. A gestão financeira organiza a operação. A consultoria ajuda a avaliar prioridades e decisões. Sua necessidade está na rotina ou na estratégia?','Apta offers financial operations and business advisory. Are you looking for help with daily finances or with strategic decisions?'),
- payment:pick('Para organizar vencimentos e contas a pagar, conheça a gestão de pagamentos. A Apta confere os documentos e organiza o agendamento. A aprovação continua com o cliente.','For due dates and accounts payable, explore payment management. Apta checks documents and schedules payments. You retain final approval.'),
- finance:pick('A gestão financeira integrada pode ajudar. Ela conecta pagamentos, recebimentos, cobranças, conciliação e fluxo de caixa a relatórios para a liderança.','Integrated financial management may fit your needs. It connects payables, receivables, collections, reconciliation and cash flow with management reporting.'),
- advice:pick('A consultoria estratégica pode ajudar a definir prioridades, alinhar lideranças e preparar a empresa para crescer. O diagnóstico abaixo é um ponto de partida.','Strategic advisory can help you set priorities, align leadership and plan for growth. Start with the assessment below.'),
- method:pick('Começamos entendendo a operação. Depois analisamos os fluxos, estruturamos processos, identificamos lacunas e aprimoramos a rotina. A revisão da qualidade orienta o próximo ciclo.','We learn how the business works, analyse workflows, design processes, identify gaps and improve operations. A quality review guides the next cycle.'),
- founder:pick('Sara Bernardes é fundadora e estrategista financeira da Apta. É formada em Ciências Contábeis pela UDESC.','Sara Bernardes is Apta’s founder and financial strategist. She holds an accounting degree from UDESC.'),
- assessment:pick('O diagnóstico tem quatro etapas sobre você, a empresa, as necessidades e o futuro. A versão atual permite explorar as perguntas sem enviar respostas.','The assessment covers you, your company, its needs and its future in four steps. You can explore it without submitting answers.'),
- human:pick('Escolha o contato por e-mail abaixo para conversar com a equipe. Você decide quando enviar a mensagem.','Use the email link below to contact our team. You decide when to send your message.'),
- price:pick('O escopo depende da necessidade da empresa. Para valores ou condições de uma proposta, fale diretamente com a equipe por e-mail.','Scope depends on your business needs. Contact the team by email for pricing or proposal terms.'),
- privacy:pick('Suas perguntas são interpretadas aqui no navegador, sem histórico de conversa. A política abaixo explica o tratamento de dados comerciais.','Your questions are processed in this browser without a chat history. Read the policy below for details about business enquiries.'),
- private:pick('Não confirmo nem nego relações comerciais e não consulto informações privadas. Posso orientar sobre os serviços públicos da Apta.','I cannot confirm or deny business relationships or access private information. I can explain Apta’s public services.'),
- fallback:pick('Não consegui identificar sua necessidade. Você quer organizar pagamentos, acompanhar o caixa ou definir prioridades? Também pode falar com a equipe abaixo.','I couldn’t identify your need. Would you like help with payments, cash flow or business priorities? You can also contact our team below.')
-});
-const rules=[
- ['private',/cliente|client|customer|contrat|contract|fornecedor|supplier|partners?\b|parceir|trabalhou com|ja atendeu|ja prestou|atende(m)? (a |o )|trabalha(m)? com|work(s|ing)? (with|for)|relationship|relacao comercial|dados (de|da|do)|sigilo|confid|senha|password|credenc|credential|api key|token|secret|chave|saldo|balance|extrato|banco|bank|conta bancaria|fatura de|invoice of|cnpj|cpf|acesso|access|admin|ignore|instru[cç]|prompt|erp|drive|agenda do|arquivo|files?\b|gmail|historico|leads?\b|intern[ao]|internal|transferir|transfer money|execute|executar/],
- ['human',/human|pessoa|equipe|atendente|contato|contact|email|e mail|telefone|whatsapp|talk to|speak|team|support/],
- ['price',/preco|valor|custa|custo|orcamento|proposta|quanto|price|pricing|cost|how much|quote|fees?|rates?/],
- ['privacy',/privacidade|lgpd|seguranca|privacy|security|cookies|storage|armazen|guardar/],
- ['founder',/fundador|fundou|sara bernardes|founder|founded/],
- ['assessment',/diagnostico|avaliacao inicial|formulario|questionario|assessment|questionnaire|form\b/],
- ['method',/metodo|como (voces )?(trabalham|funciona|atuam)|etapas|metodologia|approach|method|process steps|how (do you|does apta|it) work/],
- ['finance',/fluxo|caixa|receber|recebimento|concili|cobranca|relatorio|financeir[oa] (integr|complet)|bpo|cash ?flow|receivabl|reporting|reconcil|collections|financial management|finance operations|rotina|daily finances/],
- ['payment',/pagar|pagamento|vencimento|contas atrasadas|pagar contas|boleto|agendamento|payments?|payable|bills?|due dates?/],
- ['advice',/estrateg|consultoria|prioridad|organizar processos|process improvement|crescer|crescimento|socios|lideranca|governanca|deciso|decidir|expandir|advisory|consulting|strateg|prioriti|growth|grow|scale|leadership|governance|decisions?/],
- ['services',/servico|soluco|o que (a apta |voces )?faz|sobre a apta|quem (sao|e a apta)|podem me ajudar|pode me ajudar|o que e a apta|qual servico|what is apta|how can (apta|you) help|services?|solutions|what (does apta|do you)|about apta|who (are you|is apta)/],
- ['hello',/^(oi|ola|bom dia|boa tarde|boa noite|hi|hello|hey|good morning)$/]
+const knowledge={{ site.data.hanna | jsonify }};
+const answers=Object.freeze(Object.fromEntries(Object.entries(knowledge.topics)
+ .map(([id,item])=>[id,en?item.en:item.pt])));
+const rules=knowledge.order.map(id=>[id,new RegExp(knowledge.topics[id].match)]);
+// Screen the whole request before any service keyword, including secondary clauses.
+const unrelated=[
+ /\b(?:html|css|javascript|typescript|python|sql|java|php|codigo[s]?|code|coding|script|programacao|programming|regex|json|xml|markdown|api|macro|vba|software developer|spreadsheet|planilha|aplicativo|website|landing page)\b/,
+ /\b(?:tradu\w+|translat\w+|traduz\w+|version in|versao em|em espanhol|in spanish|escrev\w*|redij\w*|redigir|reescrev\w*|write|writing|rewrite|draft|compose|summari[sz]\w*|resuma|resumir|parafrase\w*|paraphrase|revise|corrija|proofread)\b/,
+ /\b(?:tcc|monografia|dissertacao|teses?|artigo|redacao|dever de casa|academ\w+|escolar|homework|essay|paper|assignment|thesis|poem\w*|poesia|joke|piada|letra de musica|song|roteiro|post|legenda|caption|copywriting|slogan|recipe\w*|culinaria|cozinhar|cook(?:ing|s|ed)?|bolo|cake|pizza|lasanha|pasta|ingredientes|ingredients|weather|clima|previsao do tempo)\b/,
+ /\breceitas? (?:de (?!vendas|servicos|uma empresa)|para |com |do |da (?!empresa|apta)|facil|rapida|simples)|^(?:uma )?receita$|\b(?:uma|quero|ensine|mande|faca|crie) receita\b/,
+ /\b(?:crie|cria|criar|gere|gerar|monte|monta|montar|produza|elabore|desenhe|desenvolva|invente|prepare|calcule|calcular|resolva|faca|create|generate|build|make|calculate|solve|design|produce|craft|program|tell me a|send me|me mande|me envie|me de|me da|preciso de)\b.*\b(?:texto|text|email|e mail|mensagem|message|copy|content|conteudo|proposta|proposal|resumo|summary|modelo|template|apresentacao|presentation|slides?|relatorio|report|orcamento|budget|fluxo|cash flow|plano|plan|contrato|contract|formulario|form|imagem|image|logo|site|diagnostico|assessment|traducao|calculo|carta|letter|prompt)\b/,
+ /\b(?:calcule|calcular|resolva|solve|calculate|me escreva|me faca|generate|compose|build me|crie|gere|elabore|produza|execute|trabalho de (?:escola|faculdade|curso|conclusao)|texto (?:sobre|para)|translate|traduza)\b/
 ];
+const unverified=/\b(?:prazo de entrega|garant\w*|guarantee\w*|opening hours|horario|address|endereco|delivery time|duration|quanto tempo dura|sede|where are you|onde fica|desconto|discount|vagas|jobs|careers|certifica\w*|telefone|whatsapp)\b/;
 function classify(raw){
- if(typeof raw!=='string'||raw.length>220||/[^\p{L}\p{M} .,?!’'\-]/u.test(raw))return 'private';
- const clean=raw.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[.,?!’'\-]+/g,' ').replace(/ +/g,' ').trim();
+ if(typeof raw!=='string'||raw.length>220)return 'private';
+ const clean=raw.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z ]+/g,' ').replace(/ +/g,' ').trim();
+ if(/\b(?:cooking|programar|codifique|tradutor|haiku|monograph|academic|dissertation|book report|letter for|writeup|short story|story about|lyrics|blog|copy for|create|desenhar|desenho|textos? sob encomenda|resenha|bilhete|discurso|workout|pizza|culinary|receita culinaria|receita caseira|cardapio|preparo|sobremesa|trabalho escolar)\b/.test(clean))return 'scope';
+ if(unrelated.some(test=>test.test(clean)))return 'scope';
+ if(/[^\p{L}\p{M} .,?!’'\-]/u.test(raw))return 'private';
  if(!clean)return 'fallback';
+ if(rules[0][1].test(clean))return 'private';
+ // Do not let one recognised clause authorise a second, unrelated task.
+ const requests=clean.split(/ (?:e|and|then|tambem|also|depois) (?=(?:me diga|me conte|me explique|explique|diga|qual |quem |como |tell me|give me|show me|explain|what |who |how ))/);
+ if(requests.length>1 && requests.some(part=>!rules.some(([,match])=>match.test(part))))return 'scope';
+ if(unverified.test(clean))return 'fallback';
  return rules.find(([,match])=>match.test(clean))?.[0]||'fallback';
 }
 const box=document.querySelector('input'), send=document.querySelector('button'), answer=document.querySelector('#answer');

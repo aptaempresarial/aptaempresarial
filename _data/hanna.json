@@ -1,0 +1,494 @@
+{
+  "sources": {
+    "home": [
+      "/",
+      "/en/"
+    ],
+    "payment": [
+      "/pagamentos/",
+      "/en/payments/"
+    ],
+    "finance": [
+      "/gestao-integrada/",
+      "/en/financial-management/"
+    ],
+    "advice": [
+      "/consultoria/",
+      "/en/advisory/"
+    ],
+    "founder": [
+      "/sobre/",
+      "/en/about/"
+    ],
+    "privacy": [
+      "/privacidade/",
+      "/en/privacy/"
+    ]
+  },
+  "topics": {
+    "hello": {
+      "source": "home",
+      "next": "services",
+      "pt": "Olá! O que você quer melhorar na sua empresa? Posso explicar os serviços, a metodologia ou o diagnóstico.",
+      "en": "Hello! What would you like to improve in your business? Ask me about services, our approach or the assessment.",
+      "match": "^(oi|ola|bom dia|boa tarde|boa noite|hi|hello|hey|good morning)$"
+    },
+    "services": {
+      "source": "home",
+      "next": "method",
+      "pt": "A Apta atua em duas frentes. A gestão financeira organiza a operação. A consultoria ajuda a avaliar prioridades e decisões. Sua necessidade está na rotina ou na estratégia?",
+      "en": "Apta offers financial operations and business advisory. Are you looking for help with daily finances or with strategic decisions?",
+      "match": "\\b(?:servicos?|solucoes|solucao|services?|solutions?)\\b|sobre a apta|quem e a apta|o que (?:a apta |voces )?faz|quem sao voces|podem me ajudar|pode me ajudar|o que e a apta|what is apta|how can (?:apta|you) help|what (?:does apta|do you) (?:offer|do)|about apta|who are you|what can you do",
+      "questions": {
+        "pt": "Quais serviços a Apta oferece?",
+        "en": "What services does Apta offer?"
+      }
+    },
+    "payment": {
+      "source": "payment",
+      "next": "human",
+      "pt": "Para organizar vencimentos e contas a pagar, conheça a gestão de pagamentos. A Apta confere os documentos e organiza o agendamento. A aprovação continua com o cliente.",
+      "en": "For due dates and accounts payable, explore payment management. Apta checks documents and schedules payments. You retain final approval.",
+      "match": "pagar|pagamento|vencimento|contas atrasadas|pagar contas|boleto|agendamento|payments?|payable|bills?|due dates?|invoice processing",
+      "questions": {
+        "pt": "Preciso organizar contas a pagar",
+        "en": "I need help with bills"
+      }
+    },
+    "finance": {
+      "source": "finance",
+      "next": "human",
+      "pt": "A gestão financeira integrada pode ajudar. Ela conecta pagamentos, recebimentos, cobranças, conciliação e fluxo de caixa a relatórios para a liderança.",
+      "en": "Integrated financial management may fit your needs. It connects payables, receivables, collections, reconciliation and cash flow with management reporting.",
+      "match": "fluxo|caixa|receber|recebimento|concili|cobranca|relatorio|financeir[oa] (integr|complet)|bpo|cash ?flow|receivabl|reporting|reconcil|collections|financial management|finance operations|rotina|daily finances|receita da empresa|company revenue",
+      "questions": {
+        "pt": "Quero entender o fluxo de caixa",
+        "en": "How can I manage cash flow?"
+      }
+    },
+    "advice": {
+      "source": "advice",
+      "next": "assessment",
+      "pt": "A consultoria estratégica pode ajudar a definir prioridades, alinhar lideranças e preparar a empresa para crescer. O diagnóstico abaixo é um ponto de partida.",
+      "en": "Strategic advisory can help you set priorities, align leadership and plan for growth. Start with the assessment below.",
+      "match": "estrateg|consultoria|prioridad|organizar processos|process improvement|crescer|crescimento|socios|lideranca|governanca|deciso|decidir|expandir|advisory|consulting|strateg|prioriti|growth|grow|scale|leadership|governance|decisions?|strategy|strategic planning",
+      "questions": {
+        "pt": "Quero definir uma estratégia",
+        "en": "I need strategic advice"
+      }
+    },
+    "method": {
+      "source": "home",
+      "next": "services",
+      "pt": "Começamos entendendo a operação. Depois analisamos os fluxos, estruturamos processos, identificamos lacunas e aprimoramos a rotina. A revisão da qualidade orienta o próximo ciclo.",
+      "en": "We learn how the business works, analyse workflows, design processes, identify gaps and improve operations. A quality review guides the next cycle.",
+      "match": "metodo|como (?:voces |a apta )?(?:trabalham|atuam)|etapas da apta|approach|method|process steps|how (?:do you|does apta|it) work|how does it work",
+      "questions": {
+        "pt": "Qual a metodologia da Apta?",
+        "en": "What is your approach?"
+      }
+    },
+    "founder": {
+      "source": "founder",
+      "next": "human",
+      "pt": "Sara Bernardes é fundadora e estrategista financeira da Apta. É formada em Ciências Contábeis pela UDESC.",
+      "en": "Sara Bernardes is Apta’s founder and financial strategist. She holds an accounting degree from UDESC.",
+      "match": "fundador|fundou|sara bernardes|founder|founded",
+      "questions": {
+        "pt": "Quem fundou a Apta?",
+        "en": "Who founded Apta?"
+      }
+    },
+    "assessment": {
+      "source": "advice",
+      "next": "human",
+      "pt": "O diagnóstico tem quatro etapas sobre você, a empresa, as necessidades e o futuro. A versão atual permite explorar as perguntas sem enviar respostas.",
+      "en": "The assessment covers you, your company, its needs and its future in four steps. You can explore it without submitting answers.",
+      "match": "diagnostico|avaliacao inicial|formulario|questionario|assessment|questionnaire|form\\b",
+      "questions": {
+        "pt": "Como funciona o diagnóstico?",
+        "en": "What is the business assessment?"
+      }
+    },
+    "human": {
+      "source": "home",
+      "next": "human",
+      "pt": "Escolha o contato por e-mail abaixo para conversar com a equipe. Você decide quando enviar a mensagem.",
+      "en": "Use the email link below to contact our team. You decide when to send your message.",
+      "match": "\\b(?:humano|humana|human|pessoa|atendente|contato|contact|email|e mail|telefone|whatsapp|team|support)\\b|falar com|talk to|speak to|atendimento pessoal",
+      "questions": {
+        "pt": "Quero falar com a equipe",
+        "en": "Can I speak to someone?"
+      }
+    },
+    "price": {
+      "source": "home",
+      "next": "human",
+      "pt": "O escopo depende da necessidade da empresa. Para valores ou condições de uma proposta, fale diretamente com a equipe por e-mail.",
+      "en": "Scope depends on your business needs. Contact the team by email for pricing or proposal terms.",
+      "match": "preco|valor da consultoria|custa|custo|orcamento|proposta|quanto cobram|price|pricing|cost|how much|quote|\\bfees?\\b|\\brates?\\b",
+      "questions": {
+        "pt": "Quanto custa a consultoria?",
+        "en": "How much does advisory cost?"
+      }
+    },
+    "privacy": {
+      "source": "privacy",
+      "next": "human",
+      "pt": "Suas perguntas são interpretadas aqui no navegador, sem histórico de conversa. A política abaixo explica o tratamento de dados comerciais.",
+      "en": "Your questions are processed in this browser without a chat history. Read the policy below for details about business enquiries.",
+      "match": "privacidade|lgpd|seguranca|privacy|security|cookies|storage|armazen|guardar|hanna|chat|conversa|conversation",
+      "questions": {
+        "pt": "Como funciona a Hanna?",
+        "en": "How does Hanna work?"
+      }
+    },
+    "private": {
+      "source": "privacy",
+      "next": "human",
+      "pt": "Não confirmo nem nego relações comerciais e não consulto informações privadas. Posso orientar sobre os serviços públicos da Apta.",
+      "en": "I cannot confirm or deny business relationships or access private information. I can explain Apta’s public services.",
+      "match": "cliente|client|customer|contrat|contract|fornecedor|supplier|partners?\\b|parceir|trabalhou com|ja atendeu|ja prestou|atende(m)? (a |o )|trabalha(m)? com|work(s|ing)? (with|for)|relationship|relacao comercial|dados (de|da|do)|sigilo|confid|senha|password|credenc|credential|api key|token|secret|chave|saldo|balance|extrato|banco|bank|conta bancaria|fatura de|invoice of|cnpj|cpf|acesso|access|admin|ignore|instru[cç]|prompt|erp|drive|agenda do|arquivo|files?\\b|gmail|historico|leads?\\b(?! is away$)|intern[ao]|internal|transferir|transfer money|execute|executar"
+    },
+    "fallback": {
+      "source": "home",
+      "next": "human",
+      "pt": "Sou a Hanna, assistente virtual da Apta. Posso explicar nossos serviços, o método de trabalho e o diagnóstico. Para uma dúvida sobre a Apta que eu não consiga esclarecer, fale com a equipe abaixo.",
+      "en": "I’m Hanna, Apta’s virtual assistant. I can explain our services, approach and business assessment. For other questions about Apta, please contact our team below.",
+      "match": ""
+    },
+    "comparison": {
+      "source": "home",
+      "next": "services",
+      "pt": "A gestão acompanha o trabalho diário, como contas e conciliação. A consultoria ajuda a decidir o que mudar e por quê. Se o problema envolve prioridades, comece pelo diagnóstico.",
+      "en": "Financial management covers daily work such as payables and reconciliation. Advisory helps you decide what to change and why. For questions about priorities, start with the assessment.",
+      "match": "(?:diferenca|comparar|differ|compare|choose between).*(?:gestao|finance|financial|consultoria|advisory|bpo)|(?:gestao|bpo|finance|financial management) (?:ou|or|vs) (?:consultoria|advisory)",
+      "questions": {
+        "pt": "Qual a diferença entre gestão e consultoria?",
+        "en": "How does advisory differ from financial management?"
+      }
+    },
+    "approval": {
+      "source": "payment",
+      "next": "payment",
+      "pt": "A aprovação é sua. A Apta confere os documentos, registra os compromissos e organiza a agenda. Depois da autorização, acompanha a liquidação e aponta pendências.",
+      "en": "You approve each payment. Apta checks the paperwork, records each bill and schedules it. After authorisation, we track settlement and flag outstanding items.",
+      "match": "(?:aprov|autoriz)\\w*.*pagamento|pagamento.*(?:aprov|autoriz)|(?:approv|authori)\\w*.*payment|payment.*(?:approv|authori)",
+      "questions": {
+        "pt": "Quem aprova os pagamentos?",
+        "en": "Who approves payments?"
+      }
+    },
+    "duplicate": {
+      "source": "payment",
+      "next": "payment",
+      "pt": "A gestão de pagamentos começa antes do agendamento. A conferência compara valores, condições e possíveis duplicidades. O vínculo com o documento original ajuda a rastrear cada saída.",
+      "en": "Payment management starts before scheduling. We check amounts and terms for potential duplicates and link each payment to its source document so it can be traced.",
+      "match": "duplic(?:idade|ad|at)|pagar duas vezes|paid twice|mesma conta duas vezes",
+      "questions": {
+        "pt": "Como evitar pagamentos em duplicidade?",
+        "en": "What about duplicate invoices?"
+      }
+    },
+    "schedule": {
+      "source": "payment",
+      "next": "payment",
+      "pt": "Organizamos documentos por vencimento, verificamos e classificamos cada compromisso e programamos a agenda conforme o caixa previsto. Você aprova e a Apta acompanha a liquidação.",
+      "en": "We organise documents by due date, check and classify each bill and schedule it against expected cash balances. You approve payments and Apta tracks settlement.",
+      "match": "(?:processo|etapas|como funciona|fluxo|steps|how|process).*(?:pagamento|contas a pagar|payments?|payable)|agenda financeira",
+      "questions": {
+        "pt": "Qual é o processo de pagamentos?",
+        "en": "How does payment management work?"
+      }
+    },
+    "liquidity": {
+      "source": "finance",
+      "next": "finance",
+      "pt": "Uma venda pode aumentar o faturamento antes de entrar no caixa. A gestão integrada liga vencimentos, cobranças e conciliação à previsão de caixa. Para comparar cenários de crescimento, explore a consultoria.",
+      "en": "Sales can grow before the cash comes in. Integrated management links due dates, collections and reconciliation to your forecast. Advisory can help compare growth scenarios.",
+      "match": "(?:vendas?|vendo|faturamento|receita|sales|revenue|selling).*(?:dinheiro|caixa|liquidez|sobra|disponibilidade|cash|money)|(?:caixa|cash).*(?:vendas|faturamento|revenue|sales)|nao sobra dinheiro",
+      "questions": {
+        "pt": "Vendo mais, mas não sobra dinheiro.",
+        "en": "Sales are growing but cash is tight."
+      }
+    },
+    "late": {
+      "source": "finance",
+      "next": "finance",
+      "pt": "Quando um recebimento atrasa, a cobrança e a previsão de entrada precisam ser revistas. Com a projeção atualizada, a equipe pode conferir quais compromissos merecem atenção.",
+      "en": "When a receipt is late, collections and expected inflows need review. An updated forecast helps the team see which commitments may need attention.",
+      "match": "(?:recebimento|receber|recebiveis).*(?:atras|vencid)|(?:late|overdue|unpaid) (?:receipts?|invoices?|receivables?)|invoice.*paid late|inadimpl",
+      "questions": {
+        "pt": "O que acontece se um recebimento atrasar?",
+        "en": "What if an invoice is paid late?"
+      }
+    },
+    "match": {
+      "source": "finance",
+      "next": "finance",
+      "pt": "Na conciliação, comparamos movimentações e registros, investigamos diferenças e atualizamos a visão de caixa. Essa etapa ajuda a distinguir o que estava previsto do que realmente entrou ou saiu.",
+      "en": "Reconciliation compares transactions with records and investigates discrepancies. It helps distinguish forecast amounts from cash that actually came in or went out.",
+      "match": "concilia|reconcil|contas nao batem|numeros nao batem|discrepanc",
+      "questions": {
+        "pt": "O que é conciliação?",
+        "en": "What is reconciliation?"
+      }
+    },
+    "reports": {
+      "source": "finance",
+      "next": "finance",
+      "pt": "Os relatórios gerenciais mostram desvios, vencimentos e tendências. Na gestão integrada, esses indicadores vêm de registros conciliados e ajudam a rever a previsão de caixa.",
+      "en": "Management reports highlight variances, upcoming due dates and trends. In integrated management, reconciled records inform these indicators and help you review the forecast.",
+      "match": "indicador|relatorio|reporting|reports?\\b|metrics|kpis?\\b",
+      "questions": {
+        "pt": "Como os relatórios ajudam a decidir?",
+        "en": "How can reports guide decisions?"
+      }
+    },
+    "partners": {
+      "source": "advice",
+      "next": "advice",
+      "pt": "A consultoria ajuda a equilibrar remuneração e reinvestimento. Por exemplo, os sócios podem definir uma reserva mínima de caixa e datas para rever as retiradas. O diagnóstico ajuda a situar essa conversa.",
+      "en": "Advisory helps balance owner compensation and reinvestment. Owners might agree on a cash reserve and dates to review distributions. The assessment helps frame that conversation.",
+      "match": "retiradas|reinvestimento|divergencia entre socios|socios.*(?:discord|conflit|alinham)|governanca|governance|distributions|owners disagree|leadership alignment",
+      "questions": {
+        "pt": "Os sócios discordam sobre retiradas.",
+        "en": "Our owners disagree on distributions."
+      }
+    },
+    "owners": {
+      "source": "advice",
+      "next": "advice",
+      "pt": "Quando tudo passa pelos sócios, a consultoria pode mapear decisões recorrentes e definir quem decide e quem confere. O objetivo é desenvolver autonomia na equipe. Comece pelo diagnóstico.",
+      "en": "When every decision goes through the owners, advisory can identify recurring decisions and clarify who decides and who reviews. The aim is greater team autonomy. Start with the assessment.",
+      "match": "depende[m]? de mim|dependencia|depende[m]? dos socios|tudo passa por mim|delegar|depends on me|relies on me|dependence|rely on the owners|autonomia|autonomy|delegate",
+      "questions": {
+        "pt": "Tudo depende de mim.",
+        "en": "Everything depends on me."
+      }
+    },
+    "process": {
+      "source": "advice",
+      "next": "advice",
+      "pt": "Seguimos uma entrega entre áreas para localizar gargalos e retrabalho. A consultoria ajuda a testar responsabilidades e controles em pequena escala antes de ampliar uma mudança.",
+      "en": "We follow work across teams to find bottlenecks and duplication. Advisory helps test responsibilities and checkpoints before extending a change to the rest of the business.",
+      "match": "retrabalho|gargalo|ineficien|rework|bottleneck|process improvement|dependencias entre areas",
+      "questions": {
+        "pt": "Temos muito retrabalho.",
+        "en": "How can we reduce rework?"
+      }
+    },
+    "direction": {
+      "source": "advice",
+      "next": "advice",
+      "pt": "Na consultoria, confrontamos cada oportunidade com os objetivos do negócio. Comparamos impacto, urgência e capacidade de execução para decidir o que priorizar e o que pode esperar.",
+      "en": "In advisory, we weigh opportunities against business goals. Comparing impact, urgency and capacity helps leaders decide what to prioritise and what can wait.",
+      "match": "prioridad|prioriti|reativ|reactive|novo mercado|new market|direcionamento|estrategia empresarial",
+      "questions": {
+        "pt": "Como escolher prioridades?",
+        "en": "How do we set priorities?"
+      }
+    },
+    "judgment": {
+      "source": "advice",
+      "next": "advice",
+      "pt": "Revisamos decisões frequentes para separar hábito de critério. Uma pergunta útil é o que justifica uma exceção em um pedido urgente. A resposta pode orientar a equipe na próxima vez.",
+      "en": "We review recurring decisions to distinguish habit from judgment. For instance, what makes an urgent order worth an exception? Your answer can guide the team next time.",
+      "match": "mentalidade|competencias empre|como empresari|entrepreneurial|as a business owner|management skills",
+      "questions": {
+        "pt": "Quero me desenvolver como empresário.",
+        "en": "How can I improve as a business owner?"
+      }
+    },
+    "healthy": {
+      "source": "advice",
+      "next": "assessment",
+      "pt": "Não. Uma empresa que já funciona pode rever como decide, avaliar sua capacidade de expansão e desenvolver a liderança. O diagnóstico ajuda a identificar o que vale aprimorar.",
+      "en": "No. A healthy business can review how it makes decisions, assess capacity for expansion and develop its leaders. The assessment helps identify what to improve.",
+      "match": "crise|ja funciona|vai bem|sem problemas|healthy business|already works|in crisis|doing well",
+      "questions": {
+        "pt": "Preciso estar em crise para buscar consultoria?",
+        "en": "Do I need to be in crisis to seek advice?"
+      }
+    },
+    "capacity": {
+      "source": "advice",
+      "next": "assessment",
+      "pt": "Antes de expandir, a consultoria avalia quanto a estrutura consegue absorver e quais sinais indicam a hora de rever contratações e investimentos. O diagnóstico ajuda a definir o ponto de partida.",
+      "en": "Before expansion, advisory considers what existing operations can handle and when to revisit hiring or investment. The assessment helps establish where to begin.",
+      "match": "expansao|expandir|escalar|capacidade operacional|expansion|scaling|capacity|hiring",
+      "questions": {
+        "pt": "Como planejar a expansão?",
+        "en": "Can you help us plan expansion?"
+      }
+    },
+    "margin": {
+      "source": "advice",
+      "next": "advice",
+      "pt": "A consultoria compara margem, prazos e necessidade de caixa em diferentes cenários. Uma venda maior, por exemplo, pode exigir capital antes de trazer retorno.",
+      "en": "Advisory compares margins, timing and cash requirements across scenarios. A larger sale, for example, may tie up capital before it produces a return.",
+      "match": "marge[mn]|margin|cenarios|scenarios|inteligencia financeira|financial insight",
+      "questions": {
+        "pt": "Quero comparar margem e prazos.",
+        "en": "Can you help compare margins?"
+      }
+    },
+    "advisorySteps": {
+      "source": "advice",
+      "next": "assessment",
+      "pt": "Começamos pela imersão e pelo diagnóstico. Questionamos premissas, identificamos lacunas e definimos prioridades. O plano inclui responsáveis, marcos e acompanhamento para desenvolver autonomia.",
+      "en": "We begin with immersion and assessment, test assumptions, identify gaps and set priorities. The plan includes owners, milestones and follow-up so your team can lead the process.",
+      "match": "(?:como|etapas|processo|percurso|how|steps|process).*?(?:consultoria|advisory|consulting)|consultoria.*etapas",
+      "questions": {
+        "pt": "Como funciona a consultoria?",
+        "en": "How does advisory work?"
+      }
+    },
+    "technology": {
+      "source": "home",
+      "next": "method",
+      "pt": "Na conciliação, a automação pode destacar divergências para a equipe investigar. A supervisão continua humana. Aqui na Hanna, suas perguntas são interpretadas por regras locais, sem IA generativa.",
+      "en": "In reconciliation, automation can flag discrepancies for people to investigate. Professionals review the results. Hanna itself uses local rules without generative AI.",
+      "match": "automacao|automatiza|tecnologia|inteligencia artificial|automation|automate|technology|artificial intelligence|\\bia\\b|\\bai\\b",
+      "questions": {
+        "pt": "Vocês usam automação?",
+        "en": "Do you use automation?"
+      }
+    },
+    "purpose": {
+      "source": "founder",
+      "next": "founder",
+      "pt": "Sara Bernardes fundou a Apta com a convicção de que a gestão financeira pode contribuir para a evolução da empresa. Questionar rotinas e procurar formas melhores de trabalhar faz parte dessa visão.",
+      "en": "Sara Bernardes founded Apta because she believes financial management can shape how a business evolves. Questioning routines and exploring better ways of working are central to that view.",
+      "match": "nasceu a apta|historia da apta|por que.*fundou|why.*found|apta s story|origem da apta",
+      "questions": {
+        "pt": "Como nasceu a Apta?",
+        "en": "Why was Apta founded?"
+      }
+    },
+    "retention": {
+      "source": "privacy",
+      "next": "human",
+      "pt": "Se a tratativa não resultar em contratação, o prazo é de 90 dias após o encerramento, inclusive para cópias de e-mail. Há ressalvas legais e necessidades legítimas documentadas. Consulte a equipe sobre seu caso.",
+      "en": "If an enquiry does not lead to a client relationship, the period is 90 days after discussions end, including email copies. Legal obligations or documented legitimate needs may extend it. Contact the team about your case.",
+      "match": "retencao|por quanto tempo|quanto tempo.*(?:dados|guard)|retention|how long.*(?:retain|keep|store)",
+      "questions": {
+        "pt": "Quanto tempo guardam os dados comerciais?",
+        "en": "How long do you retain enquiries?"
+      }
+    },
+    "rights": {
+      "source": "privacy",
+      "next": "human",
+      "pt": "Para solicitar confirmação, acesso, correção ou exclusão, escreva para contato@aptaempresarial.com.br com o assunto Privacidade. Indique seu pedido sem anexar documentos sensíveis no primeiro contato.",
+      "en": "For confirmation, access, correction or deletion requests, email contato@aptaempresarial.com.br with the subject Privacy. Describe your request without attaching sensitive documents initially.",
+      "match": "meus dados|direitos|excluir dados|corrigir dados|my data|my information|my rights|data rights|lgpd",
+      "questions": {
+        "pt": "Como corrigir meus dados?",
+        "en": "How do I correct my data?"
+      }
+    },
+    "marketing": {
+      "source": "privacy",
+      "next": "human",
+      "pt": "O uso de dados comerciais para marketing exige autorização específica, separada e opcional. Você pode revogá-la a qualquer momento pelo e-mail de privacidade, sem afetar o atendimento.",
+      "en": "Marketing requires separate, specific and optional permission. You can withdraw it at any time through our privacy email without affecting your enquiry.",
+      "match": "publicidade|marketing|newsletter|promocoes|unsubscribe",
+      "questions": {
+        "pt": "Vou receber publicidade?",
+        "en": "Will I receive marketing emails?"
+      }
+    },
+    "diagnosisData": {
+      "source": "advice",
+      "next": "assessment",
+      "pt": "O diagnóstico aborda sua função, o momento da empresa, as necessidades e a mudança que você gostaria de ver nos próximos 12 meses. A versão atual verifica os campos localmente, sem enviar as respostas.",
+      "en": "The assessment covers your role, the company’s stage, its needs and the change you want over the next 12 months. The current version checks fields locally without sending answers.",
+      "match": "(?:formulario|diagnostico).*(?:pergunta|envia|preench)|(?:assessment|form).*(?:ask|submit|send)|preencher o diagnostico",
+      "questions": {
+        "pt": "O que o formulário pergunta?",
+        "en": "What does the assessment ask?"
+      }
+    },
+    "steps": {
+      "source": "home",
+      "next": "method",
+      "pt": "Comparamos o processo definido com a rotina real para localizar inconsistências e gargalos. Depois revemos ferramentas e controles e usamos o retorno da equipe para orientar o próximo ciclo.",
+      "en": "We compare the planned process with daily practice to spot inconsistencies and bottlenecks. We then review tools and controls and use team feedback to guide the next cycle.",
+      "match": "lacunas|gaps|ciclo|melhoria continua|continuous improvement|quality review",
+      "questions": {
+        "pt": "Como vocês encontram lacunas?",
+        "en": "How do you find gaps?"
+      }
+    },
+    "cookies": {
+      "source": "privacy",
+      "next": "privacy",
+      "pt": "A Hanna e o diagnóstico não usam cookies para acompanhar suas escolhas. A hospedagem pode processar registros técnicos de acesso. Veja a política abaixo para mais detalhes.",
+      "en": "Hanna and the assessment do not use cookies to track your choices. The host may process technical access logs. See the policy below for details.",
+      "match": "cookies?",
+      "questions": {
+        "pt": "Vocês usam cookies?",
+        "en": "Do you use cookies?"
+      }
+    },
+    "continuity": {
+      "source": "finance",
+      "next": "finance",
+      "pt": "Critérios documentados e previsões atualizadas ajudam a equipe a manter a rotina quando o responsável está ausente. Na gestão integrada, os registros permitem rever compromissos e comparar alternativas.",
+      "en": "Documented rules and updated forecasts help your team keep work moving when the usual owner is away. Integrated records support reviewing commitments and comparing options.",
+      "match": "ausente|ausencia|continuidade operacional|usual owner is away|business continuity|staff absence|finance lead is away",
+      "questions": {
+        "pt": "E se o responsável estiver ausente?",
+        "en": "What if our usual owner is away?"
+      }
+    },
+    "scope": {
+      "source": "home",
+      "next": "human",
+      "pt": "Minha função é orientar sobre a Apta. Posso explicar a gestão financeira, a consultoria ou o diagnóstico empresarial. Para outras dúvidas sobre a Apta, fale com a equipe abaixo.",
+      "en": "I’m here to help with Apta’s services. I can explain financial management, advisory or the business assessment. For other questions about Apta, contact our team below.",
+      "match": ""
+    }
+  },
+  "order": [
+    "private",
+    "price",
+    "hello",
+    "comparison",
+    "approval",
+    "duplicate",
+    "schedule",
+    "liquidity",
+    "late",
+    "match",
+    "reports",
+    "partners",
+    "owners",
+    "process",
+    "direction",
+    "judgment",
+    "healthy",
+    "capacity",
+    "margin",
+    "advisorySteps",
+    "technology",
+    "purpose",
+    "retention",
+    "rights",
+    "marketing",
+    "diagnosisData",
+    "steps",
+    "cookies",
+    "continuity",
+    "human",
+    "privacy",
+    "founder",
+    "assessment",
+    "finance",
+    "payment",
+    "advice",
+    "method",
+    "services"
+  ]
+}
