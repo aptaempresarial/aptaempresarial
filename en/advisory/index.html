@@ -58,31 +58,4 @@ human: "Email our team"
 <section id="diagnosis">
 <h2>Initial business assessment</h2>{% if site.apta_tally_active == true %}
 <iframe loading="lazy" title="{{ page.diagnostic }}" width="100%" height="960" style="border:0" referrerpolicy="no-referrer" src="https://tally.so/embed/DqVa6Z?hideTitle=1"></iframe>
-{% else %}<p>Preview only. Use sample data. Do not include confidential information. * Required field.</p><form autocomplete="off" novalidate inert><progress max="4" value="1" aria-label="Business assessment"></progress><output aria-live="polite"></output>
-<fieldset><legend>About you</legend>
-<label>Full name *<input type="text" name="name" required maxlength="160"></label>
-<label>Email *<input type="email" name="email" required maxlength="160"></label>
-<label>Role *<input type="text" name="role" required maxlength="160"></label>
-<label>Phone or WhatsApp<input type="tel" name="phone" maxlength="160"></label>
-<label>Country of operation *<input type="text" name="country" required maxlength="160"></label></fieldset>
-<fieldset><legend>Your business</legend>
-<label>Company name *<input type="text" name="company" required maxlength="160"></label>
-<label>Industry *<input type="text" name="sector" required maxlength="160"></label>
-<label>Website or social profile<input type="text" name="web" maxlength="160"></label>
-<label>Team size<input type="number" name="staff" maxlength="160"></label>
-<label>Annual revenue range and currency (e.g. USD 1–2 million)<input type="text" name="revenue" maxlength="160"></label>
-<label>Stage *<select name="stage" required><option value="">—</option><option value="0">Early stage</option><option value="1">Growth</option><option value="2">Consolidation</option><option value="3">Restructuring</option><option value="4">Still assessing</option></select></label></fieldset>
-<fieldset><legend>Your needs</legend>
-<label class="check"><input type="checkbox" name="needs" value="0" >Business strategy</label>
-<label class="check"><input type="checkbox" name="needs" value="1" >Financial management and insight</label>
-<label class="check"><input type="checkbox" name="needs" value="2" >Process efficiency</label>
-<label class="check"><input type="checkbox" name="needs" value="3" >Development as a business owner</label>
-<label class="check"><input type="checkbox" name="needs" value="4" >Governance and alignment</label>
-<label class="check"><input type="checkbox" name="needs" value="5" >Technology and automation</label>
-<label class="check"><input type="checkbox" name="needs" value="6" >Growth and expansion</label>
-<label class="check"><input type="checkbox" name="needs" value="7" >Still exploring</label>
-<label>What prompted you to seek advice now?<textarea name="why" maxlength="1000"></textarea></label></fieldset>
-<fieldset><legend>Looking ahead</legend>
-<label>If you could change one aspect of your business in the next 12 months, what would it be?<textarea name="goal" maxlength="1000"></textarea></label>
-<label>How did you find us?<select name="source"><option value="">—</option><option value="0">Instagram — Sara Cargnin Advisory</option><option value="1">LinkedIn</option><option value="2">Google</option><option value="3">Referral</option><option value="4">Apta website or content</option><option value="5">Other</option></select></label><a class="more" href="/en/privacy/">Privacy →</a>
-<label class="check"><input type="checkbox" name="consent" value="yes" required>I have read the notice and agree to Apta using my answers for assessment and follow-up. *</label></fieldset><button type="button" class="prev">Back</button><button type="submit" class="btn">Next</button><button type="reset">Clear</button><p role="status"></p></form><noscript>Enable JavaScript or email us.</noscript>{% endif %}<a class="btn" href="mailto:contato@aptaempresarial.com.br">Contact Apta →</a></section>
+{% else %}<p>Start your assessment by contacting our team. We will discuss your business needs and next steps.</p><a class="btn" href="https://wa.me/5547991207077">Chat on WhatsApp →</a> {% endif %}<a class="btn" href="mailto:contato@aptaempresarial.com.br">Contact Apta →</a></section>
