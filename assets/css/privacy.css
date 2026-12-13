@@ -1,0 +1,39 @@
+.policy{color:#17334f;overflow-wrap:anywhere}
+.policy-intro{background:#f3f6fa;padding:clamp(36px,4vw,62px) max(6vw,(100vw - 1160px)/2)}
+.policy-intro .eyebrow{display:flex;align-items:center;gap:12px}
+.policy h1{max-width:1000px;font-size:clamp(35px,5vw,68px);margin:20px 0 24px}
+.policy-intro p{max-width:795px;margin:0;color:#395169}
+.policy-intro p:first-of-type{font:normal clamp(21px,2vw,27px)/1.35 Georgia,serif;color:#17334f;border-left:3px solid #daa520;padding-left:20px;margin-bottom:16px}
+.policy .reading{display:grid;grid-template-columns:28% minmax(0,1fr);gap:7%;margin:auto;max-width:1160px;width:88%;padding:54px 0}
+.policy aside{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 58px);overflow:auto}
+.policy aside .eyebrow{margin-bottom:14px}
+.policy aside a{display:grid;grid-template-columns:2em minmax(0,1fr);align-items:start;gap:12px;padding:12px 3px;border-top:1px solid #dae3ed;font-size:15px;line-height:1.45}
+.policy aside a:hover,.policy aside a:focus-visible{color:#0f4d92;text-decoration:underline;text-underline-offset:4px}
+.policy aside a:focus-visible{outline-offset:-3px}
+.policy span{flex:0 0 2em;white-space:nowrap;overflow-wrap:normal;word-break:normal;font:700 13px/1.6 Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.08em;color:#0f4d92}
+.policy section{padding:30px 0 16px;scroll-margin-top:18px;border-top:1px solid #d0dce7}
+.policy section:first-child{padding-top:0;border:none}
+.policy section:focus{outline:0}
+.policy section:target h2 span{border-color:#0f4d92}
+.policy h2{display:flex;align-items:baseline;gap:16px;font-size:clamp(28px,2.6vw,38px);color:#103c70;line-height:1.18;text-wrap:initial}
+.policy h2 span{min-width:24px;border-bottom:2px solid #daa520;padding-bottom:4px}
+.policy h3{font-size:19px;margin:26px 0 8px;letter-spacing:-.01em}
+.policy section p,.policy li,.policy section strong{max-width:70ch;font-size:17px;line-height:1.7;color:#354d63;margin-bottom:16px}
+.policy section strong{display:block;font-weight:500;padding-left:17px;border-left:3px solid #daa520}
+.policy ul{padding-left:22px}
+.policy li::marker{color:#0f4d92}
+.policy .address{display:inline-block;max-width:100%;text-decoration:underline;text-underline-offset:4px;font-weight:bold;color:#0f4d92;margin:4px 0 26px}
+@media(max-width:900px),(max-height:600px){
+.policy .reading{display:block;padding:32px 0}
+.policy aside{position:static;max-height:none;margin-bottom:36px}
+.policy aside a{min-height:44px}
+.policy h2{gap:10px}
+.policy section p,.policy li,.policy section strong{font-size:16px}
+}
+@media(max-width:400px){.policy h1{font-size:9vw}.policy h2{font-size:25px}}
+
+
+.policy section p a{color:#0f4d92;text-decoration:underline;text-underline-offset:3px}
+
+.policy time{display:block;font-size:14px;color:#395169;margin-top:18px}
+.policy aside a span{white-space:nowrap;min-width:2em;line-height:1.65}
