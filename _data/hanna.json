@@ -102,8 +102,8 @@
     "assessment": {
       "source": "advice",
       "next": "human",
-      "pt": "O diagnóstico tem quatro etapas sobre você, a empresa, as necessidades e o futuro. A versão atual permite explorar as perguntas sem enviar respostas.",
-      "en": "The assessment covers you, your company, its needs and its future in four steps. You can explore it without submitting answers.",
+      "pt": "O diagnóstico tem quatro etapas sobre você, a empresa, as necessidades e o futuro. O formulário não envia suas respostas. Para conversar com a equipe, escolha e-mail ou WhatsApp.",
+      "en": "The assessment covers you, your company, its needs and its future in four steps. The form does not send your answers. Choose email or WhatsApp to contact our team.",
       "match": "diagnostico|avaliacao inicial|formulario|questionario|assessment|questionnaire|form\\b",
       "questions": {
         "pt": "Como funciona o diagnóstico?",
@@ -135,8 +135,8 @@
     "privacy": {
       "source": "privacy",
       "next": "human",
-      "pt": "Suas perguntas são interpretadas aqui no navegador, sem histórico de conversa. A política abaixo explica o tratamento de dados comerciais.",
-      "en": "Your questions are processed in this browser without a chat history. Read the policy below for details about business enquiries.",
+      "pt": "O atendimento é automatizado. Cada resposta substitui a anterior e, ao fechar a janela, o conteúdo é apagado. A Apta não recebe suas perguntas nem guarda a conversa.",
+      "en": "This service is automated. Each reply replaces the last one. Closing the window clears the content. Apta does not receive your questions or keep a chat history.",
       "match": "privacidade|lgpd|seguranca|privacy|security|cookies|storage|armazen|guardar|hanna|chat|conversa|conversation",
       "questions": {
         "pt": "Como funciona a Hanna?",
@@ -347,8 +347,8 @@
     "technology": {
       "source": "home",
       "next": "method",
-      "pt": "Na conciliação, a automação pode destacar divergências para a equipe investigar. A supervisão continua humana. Aqui na Hanna, suas perguntas são interpretadas por regras locais, sem IA generativa.",
-      "en": "In reconciliation, automation can flag discrepancies for people to investigate. Professionals review the results. Hanna itself uses local rules without generative AI.",
+      "pt": "Na conciliação, a automação pode destacar divergências para a equipe investigar. A revisão cabe aos profissionais responsáveis. Meu atendimento é automatizado e não usa IA generativa.",
+      "en": "In reconciliation, automation can flag discrepancies for people to investigate. Professionals review the results. My service is automated and does not use generative AI.",
       "match": "automacao|automatiza|tecnologia|inteligencia artificial|automation|automate|technology|artificial intelligence|\\bia\\b|\\bai\\b",
       "questions": {
         "pt": "Vocês usam automação?",
@@ -369,8 +369,8 @@
     "retention": {
       "source": "privacy",
       "next": "human",
-      "pt": "Se a tratativa não resultar em contratação, o prazo é de 90 dias após o encerramento, inclusive para cópias de e-mail. Há ressalvas legais e necessidades legítimas documentadas. Consulte a equipe sobre seu caso.",
-      "en": "If an enquiry does not lead to a client relationship, the period is 90 days after discussions end, including email copies. Legal obligations or documented legitimate needs may extend it. Contact the team about your case.",
+      "pt": "Se a tratativa não resultar em contratação, o prazo é de 90 dias após o encerramento. Há ressalvas legais e necessidades legítimas documentadas. Consulte a equipe sobre seu caso.",
+      "en": "If an enquiry does not lead to a client relationship, the period is 90 days after discussions end. Legal obligations or documented legitimate needs may extend it. Contact the team about your case.",
       "match": "retencao|por quanto tempo|quanto tempo.*(?:dados|guard)|retention|how long.*(?:retain|keep|store)",
       "questions": {
         "pt": "Quanto tempo guardam os dados comerciais?",
@@ -402,8 +402,8 @@
     "diagnosisData": {
       "source": "advice",
       "next": "assessment",
-      "pt": "O diagnóstico aborda sua função, o momento da empresa, as necessidades e a mudança que você gostaria de ver nos próximos 12 meses. A versão atual verifica os campos localmente, sem enviar as respostas.",
-      "en": "The assessment covers your role, the company’s stage, its needs and the change you want over the next 12 months. The current version checks fields locally without sending answers.",
+      "pt": "O diagnóstico aborda sua função, o momento da empresa, as necessidades e a mudança que você gostaria de ver nos próximos 12 meses. A verificação dos campos não envia suas respostas.",
+      "en": "The assessment covers your role, the company’s stage, its needs and the change you want over the next 12 months. Checking the fields does not send your answers.",
       "match": "(?:formulario|diagnostico).*(?:pergunta|envia|preench)|(?:assessment|form).*(?:ask|submit|send)|preencher o diagnostico",
       "questions": {
         "pt": "O que o formulário pergunta?",

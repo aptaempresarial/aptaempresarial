@@ -32,7 +32,7 @@
 <dialog aria-label="{{ page.hanna }}">
 <div class="ribbon"><button type="button" class="close" aria-label="{{ page.close }}">×</button><strong>{{ page.hanna }}</strong></div>
 <div class="options">
-<b>{% if page.lang == "en" %}Automated support · Local rules{% else %}Atendimento automatizado · Regras locais{% endif %}</b>
+<b>{% if page.lang == "en" %}Automated support{% else %}Atendimento automatizado{% endif %}</b>
 <p>{% if page.lang == "en" %}No chat history. Please keep personal and financial details private.{% else %}Sem histórico de conversa. Não informe dados pessoais ou financeiros.{% endif %}</p>
 {% capture local_assistant %}{% include hanna.html %}{% endcapture %}
 <iframe sandbox="allow-scripts" referrerpolicy="no-referrer" title="{{ page.hanna }}" data-assistant="{{ local_assistant | escape }}"></iframe>
