@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="{{ page.lang | default: 'pt-BR' }}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>{{ page.title }} | Apta Empresarial</title><link rel="stylesheet" href="{{ '/assets/css/apta-redesign.css' | relative_url }}"></head>
+<body>{% assign en = false %}{% if page.lang == 'en' %}{% assign en = true %}{% endif %}
+<header class="shell nav"><a href="{% if en %}{{ '/en/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}"><img class="logo" src="{{ '/assets/img/logos/aptaempresarial/Logo Apta Flat.png' | relative_url }}" alt="Apta Empresarial"></a><nav aria-label="Navigation">{% if en %}<a href="{{ '/en/#solutions' | relative_url }}">Solutions</a><a href="{{ '/en/about/' | relative_url }}">About</a><a href="{{ '/en/#contact' | relative_url }}">Contact</a>{% else %}<a href="{{ '/#solutions' | relative_url }}">Soluções</a><a href="{{ '/sobre/' | relative_url }}">Sobre</a><a href="{{ '/#contact' | relative_url }}">Contato</a>{% endif %}<a class="language" href="{{ page.alternate | relative_url }}" lang="{% if en %}pt-BR{% else %}en{% endif %}">{% if en %}PT{% else %}EN{% endif %}</a></nav></header>
+<main>{{ content }}</main>
+<footer class="shell footer"><span>© {{ site.time | date: '%Y' }} Apta Empresarial</span><a href="mailto:{{ site.email }}">{{ site.email }}</a><a href="{{ '/legal.html' | relative_url }}">{% if en %}Privacy{% else %}Privacidade{% endif %}</a></footer></body></html>
