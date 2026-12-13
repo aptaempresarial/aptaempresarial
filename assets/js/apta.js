@@ -7,7 +7,76 @@ for (const launcher of document.querySelectorAll('.launch')) {
     dialog.showModal();
     dialog.scrollTop = 0;
   };
-  const clear = () => assistant.removeAttribute('srcdoc');
+  const en = launcher.closest('[lang]').lang === 'en';
+  const pick = (pt,english) => en ? english : pt;
+  const options = dialog.querySelector('.options');
+  const review = dialog.querySelector('.handoff');
+  const open = options.querySelector('.review-wa');
+  const field = review.querySelector('textarea');
+  const approve = review.querySelector('.approve');
+  const erase = review.querySelector('.erase');
+  const labels = new Map([
+    ['needCash',pick('Necessidade: gestão do fluxo de caixa','Need: cash flow management')],
+    ['needReports',pick('Necessidade: relatórios','Need: reporting')],
+    ['payments',pick('Serviço: gestão de pagamentos','Service: payment management')],
+    ['management',pick('Serviço: gestão financeira','Service: financial management')],
+    ['consulting',pick('Serviço: consultoria','Service: advisory')],
+    ['cash',pick('Assunto: fluxo de caixa','Topic: cash flow')],
+    ['reconcile',pick('Assunto: conciliação','Topic: reconciliation')],
+    ['reports',pick('Assunto: relatórios','Topic: reporting')],
+    ['overdue',pick('Assunto: atrasos nos recebimentos','Topic: overdue receivables')],
+    ['duplicates',pick('Assunto: duplicidades','Topic: duplicates')],
+    ['process',pick('Assunto: eficiência dos processos','Topic: process efficiency')],
+    ['method',pick('Assunto: metodologia','Topic: methodology')],
+    ['diagnosis',pick('Assunto: diagnóstico empresarial','Topic: business assessment')],
+    ['priority',pick('Objetivo: definir prioridades','Goal: set priorities')],
+    ['growth',pick('Objetivo: crescer','Goal: growth')],
+    ['improve',pick('Objetivo: melhorar o fluxo de caixa','Goal: improve cash flow')],
+    ['reduce',pick('Objetivo: reduzir retrabalho','Goal: reduce rework')],
+    ['proposal',pick('Motivo: proposta','Reason: proposal')],
+    ['prices',pick('Motivo: informações sobre preços','Reason: pricing enquiry')],
+    ['team',pick('Motivo: falar com a equipe','Reason: speak to the team')]
+  ]);
+  const seen = new Set();
+  const update = () => {
+    erase.disabled = !field.value;
+    approve.disabled = !field.value.trim() || field.value.length > field.maxLength;
+  };
+  field.oninput = update;
+  window.addEventListener('message',event => {
+    if (!dialog.open || !review.hidden || event.source !== assistant.contentWindow ||
+        event.origin !== 'null' || !labels.has(event.data) || seen.has(event.data)) return;
+    seen.add(event.data);
+    const next = [field.value, labels.get(event.data)].filter(Boolean).join('\n');
+    if (next.length <= field.maxLength) field.value = next;
+  });
+  function reviewing(active) {
+    review.hidden = !active;
+    options.hidden = active;
+    dialog.scrollTop = 0;
+    update();
+  }
+  open.onclick = () => {reviewing(true); field.focus()};
+  review.querySelector('.back').onclick = () => {reviewing(false); open.focus()};
+  erase.onclick = () => {field.value = ''; update(); field.focus()};
+  function continueToWhatsApp(text) {
+    const url = new URL('https://wa.me/5547991207077');
+    if (text) url.searchParams.set('text',text);
+    window.open(url.href,'_blank','noopener,noreferrer');
+    dialog.close();
+  }
+  approve.onclick = () => {
+    update();
+    if (!approve.disabled) continueToWhatsApp(field.value.trim());
+  };
+  review.querySelector('.skip').onclick = () => continueToWhatsApp('');
+  const clear = () => {
+    assistant.removeAttribute('srcdoc');
+    field.value = '';
+    seen.clear();
+    reviewing(false);
+  };
+
   dialog.addEventListener('close', clear);
   window.addEventListener('pagehide', () => {dialog.close(); clear()});
   dialog.querySelector('.close').onclick = () => dialog.close();

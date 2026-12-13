@@ -39,9 +39,19 @@
 <a href="{{ page.home }}#solutions">{{ page.solutions }} →</a>
 <a href="{{ page.advice }}#diagnosis">{{ page.diagnostic }} →</a>
 <a href="mailto:{{ site.email }}">{{ page.human }} ↗</a>
-{% include whatsapp.html %}
+<button class="review-wa" type="button">{% if page.lang == "en" %}Chat on WhatsApp{% else %}Conversar pelo WhatsApp{% endif %} ↗</button>
 
 <a href="{{ page.policy }}">{{ page.privacy }}</a>
+</div>
+{% assign english = false %}{% if page.lang == "en" %}{% assign english = true %}{% endif %}
+<div class="handoff" hidden>
+<label><b>{% if english %}Your summary for our team{% else %}Seu resumo para a equipe{% endif %}</b>
+<textarea maxlength="800" rows="6" autocomplete="off" spellcheck="false" translate="no" placeholder="{% if english %}No topics identified. Add a short note if you wish.{% else %}Nenhum assunto identificado. Se quiser, escreva uma breve mensagem.{% endif %}"></textarea></label>
+<button type="button" class="erase">{% if english %}Delete summary{% else %}Apagar resumo{% endif %}</button>
+<p>{% if english %}Edit or remove any details. Leave out personal, financial and confidential information. Opening WhatsApp with this summary shares the text above with WhatsApp. You decide whether to send it to Apta.{% else %}Edite ou remova o que quiser. Evite dados pessoais, financeiros ou confidenciais. Ao abrir o WhatsApp com o resumo, você compartilha o texto acima com o WhatsApp. Você decide se envia a mensagem à Apta.{% endif %}</p>
+<button type="button" class="approve">{% if english %}Open WhatsApp with summary{% else %}Abrir WhatsApp com o resumo{% endif %}</button>
+<button type="button" class="skip">{% if english %}Continue without summary{% else %}Continuar sem resumo{% endif %}</button>
+<button type="button" class="back">{% if english %}Back to Hanna{% else %}Voltar à Hanna{% endif %}</button>
 </div>
 </dialog>
 </body>

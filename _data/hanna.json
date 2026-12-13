@@ -113,8 +113,8 @@
     "human": {
       "source": "home",
       "next": "human",
-      "pt": "Você pode conversar com a equipe pelo WhatsApp ou por e-mail. No WhatsApp, você revisa a mensagem antes de enviar. Esta conversa não é transferida.",
-      "en": "Chat with our team on WhatsApp or contact us by email. You can review the WhatsApp message before sending it. This conversation stays here.",
+      "pt": "Você pode conversar com a equipe pelo WhatsApp ou por e-mail. Antes de abrir o WhatsApp, você pode revisar um resumo ou continuar sem ele.",
+      "en": "Chat with our team on WhatsApp or contact us by email. Before opening WhatsApp, you can review an optional summary or continue without it.",
       "match": "\\b(?:humano|humana|human|pessoa|atendente|contato|contact|email|e mail|telefone|whatsapp|team|support)\\b|falar com|talk to|speak to|atendimento pessoal|whats app|falar com a apta",
       "questions": {
         "pt": "Quero falar com a equipe",
@@ -135,8 +135,8 @@
     "privacy": {
       "source": "privacy",
       "next": "human",
-      "pt": "O atendimento é automatizado. Cada resposta substitui a anterior e, ao fechar a janela, o conteúdo é apagado. A Apta não recebe suas perguntas nem guarda a conversa.",
-      "en": "This service is automated. Each reply replaces the last one. Closing the window clears the content. Apta does not receive your questions or keep a chat history.",
+      "pt": "O atendimento é automatizado. Cada resposta substitui a anterior e, ao fechar a janela, o conteúdo é apagado. Só o resumo que você decidir compartilhar pode acompanhar a mensagem no WhatsApp. A Apta não guarda a conversa.",
+      "en": "This service is automated. Each reply replaces the last one. Closing the window clears the content. Only a summary you choose to share can accompany your WhatsApp message. Apta does not keep a chat history.",
       "match": "privacidade|lgpd|seguranca|privacy|security|cookies|storage|armazen|guardar|hanna|chat|conversa|conversation",
       "questions": {
         "pt": "Como funciona a Hanna?",

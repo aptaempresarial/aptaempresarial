@@ -225,7 +225,7 @@ pt-BR: &DEFAULT_PT
     text: "Veja o começo da nossa trajetória e venha fazer parte da nossa história!"
     section: about
     desc: "Com o propósito de desburocratizar a vida do empresário em meados de Agosto de 2020
-      a AE Soluções Financeiras foi fundada. O nosso objetivo é melhorar e aprimorar o dia a dia
+      a Apta Empresarial foi fundada. O nosso objetivo é melhorar e aprimorar o dia a dia
       do empresário direcionando seu negócio e criando novas perspectivas de crescimento.
        Contamos com ótimas parcerias pelo Brasil... Focando na Região Sul do país e a nossa meta
        é contribuir cada vez mais na inovação com uma entrega de qualidade e excelência."
@@ -435,7 +435,7 @@ pt-BR: &DEFAULT_PT
         icon: fab fa-instagram
 
   footer:
-    name: AE Soluções Financeiras<br>38.108.365/0001-07 
+    name: Apta Empresarial
     contact: "contato@aptaempresarial.com.br<br>+55 47 9-9120-7077"
     social:
       - url: https://github.com/aptaempresarial/aptaempresarial

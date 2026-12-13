@@ -43,6 +43,7 @@ function classify(raw){
  const clean=raw.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z ]+/g,' ').replace(/ +/g,' ').trim();
  if(/\b(?:cooking|programar|codifique|tradutor|haiku|monograph|academic|dissertation|book report|letter for|writeup|short story|story about|lyrics|blog|copy for|create|desenhar|desenho|textos? sob encomenda|resenha|bilhete|discurso|workout|pizza|culinary|receita culinaria|receita caseira|cardapio|preparo|sobremesa|trabalho escolar)\b/.test(clean))return 'scope';
  if(/^(?:preciso de (?:uma proposta|um orcamento)|me (?:mande|envie) uma proposta|send me a (?:quote|proposal))(?: (?:por whatsapp|on whatsapp|por favor|please))?$/.test(clean))return 'price';
+ if(/^(?:preciso|precisamos) de ajuda (?:com|para (?:organizar|controlar|melhorar)) (?:o )?fluxo de caixa$/.test(clean))return "finance";
  if(unrelated.some(test=>test.test(clean)))return 'scope';
  if(/[^\p{L}\p{M} .,?!’'\-]/u.test(raw))return 'private';
  if(!clean)return 'fallback';
@@ -58,13 +59,46 @@ answer.textContent=answers.hello;
 document.querySelector('label').textContent=pick('Sua pergunta','Your question');
 box.placeholder=pick('Como funciona a consultoria?','How does advisory work?');
 send.textContent=pick('Perguntar','Ask');
+// Only category identifiers may leave this sandbox. Never forward the question.
+function topics(id,raw){
+ if(['private','scope','fallback','hello'].includes(id))return;
+ const s=raw.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+ if(/n['’]t\b|\b(nao|nem|sem|exceto|not|never|no|without|except|don.t|n.t|instead|cancelar|cancel|forget|esqueca)\b/.test(s))return;
+ const tags={
+  needCash:/\b(?:precis(?:o|amos) (?:de )?(?:ajuda (?:com |para ))?(?:organizar |controlar |melhorar )?(?:o )?fluxo de caixa|need (?:help (?:with |managing ))?(?:(?:our|my) )?cash flow)\b/,
+  needReports:/\b(?:precis(?:o|amos) de relatorios|need (?:better )?reports)\b/,
+  payments:/\b(pagamentos?|contas a pagar|payments?|accounts payable)\b/,
+  management:/\b(gestao financeira|finance operations|financial management|bpo)\b/,
+  consulting:/\b(consultoria|advisory|consulting)\b/,
+  cash:/\b(fluxo de caixa|cash ?flow)\b/,
+  reconcile:/\b(conciliacao|reconciliation)\b/,
+  reports:/\b(relatorios?|reports?|reporting)\b/,
+  overdue:/\b(inadimplencia|recebimentos? (em atraso|atrasados?)|overdue invoices?|late payments?)\b/,
+  duplicates:/\b(duplicidade|duplicados?|duplicate payments?|paid twice)\b/,
+  process:/\b(retrabalho|gargalos?|rework|bottlenecks?)\b/,
+  method:/\b(metodologia|metodo|methodology|approach|how do you work|como voces trabalham)\b/,
+  diagnosis:/\b(diagnostico|assessment)\b/,
+  priority:/\b(definir prioridades|set priorities|prioritize)\b/,
+  growth:/\b(quero crescer|queremos crescer|precisamos crescer|want to grow|need to grow)\b/,
+  improve:/\b(melhorar (?:o )?fluxo de caixa|improve (?:our |my )?cash flow)\b/,
+  reduce:/\b(reduzir retrabalho|reduce rework)\b/,
+  proposal:/\b(proposta|orcamento|proposal|quote)\b/,
+  prices:/\b(precos?|quanto custa|pricing|prices?|how much)\b/,
+  team:/\b(falar com|atendimento humano|talk to|speak to|human support)\b/
+ };
+ for(const [tag,match] of Object.entries(tags)){
+  if(tag==='cash' && (tags.needCash.test(s)||tags.improve.test(s)))continue;
+  if(tag==='reports' && tags.needReports.test(s))continue;
+  if(match.test(s))parent.postMessage(tag,'*');
+ }
+}
 function respond(){
  const value=box.value;
  box.value='';
  let message=answers.private;
  try{
    const id=classify(value);
-   if(Object.hasOwn(answers,id)&&typeof answers[id]==='string')message=answers[id];
+   if(Object.hasOwn(answers,id)&&typeof answers[id]==='string'){message=answers[id];topics(id,value)}
  }catch{}
  answer.textContent=message;
  answer.scrollTop=0;
