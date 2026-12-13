@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="{{ page.lang }}">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<style>
+*{box-sizing:border-box}
+body{font:16px/1.43 Arial,sans-serif;margin:0;color:#17334f}
+p{margin:0 0 10px}
+#answer{background:#f1f5fa;border-left:3px solid #daa520;padding:12px;overflow:auto;max-height:152px;font-size:15px}
+label{display:block;font-size:14px;font-weight:bold;margin:6px 0}
+div{display:flex;gap:6px}
+input,button{font:inherit;border:1px solid #647c97;border-radius:6px;padding:9px}
+input{width:0;flex:1;color:#17334f}
+button{background:#103c70;color:white;cursor:pointer}
+:focus-visible{outline:2px solid #805400;outline-offset:-3px}
+button:focus-visible{outline-color:#ffda85}
+</style></head>
+<body>
+<p id="answer" role="status" aria-live="polite" tabindex="0"></p>
+<label for="question"></label>
+<div><input id="question" maxlength="220" autocomplete="off" autocapitalize="off" spellcheck="false" translate="no"><button type="button"></button></div>
+<script>
+'use strict';
+const en=document.documentElement.lang==='en';
+const pick=(pt,english)=>en?english:pt;
+const answers=Object.freeze({
+ hello:pick('Olá! O que você quer melhorar na sua empresa? Posso explicar os serviços, a metodologia ou o diagnóstico.','Hello! What would you like to improve in your business? Ask me about services, our approach or the assessment.'),
+ services:pick('A Apta atua em duas frentes. A gestão financeira organiza a operação. A consultoria ajuda a avaliar prioridades e decisões. Sua necessidade está na rotina ou na estratégia?','Apta offers financial operations and business advisory. Are you looking for help with daily finances or with strategic decisions?'),
+ payment:pick('Para organizar vencimentos e contas a pagar, conheça a gestão de pagamentos. A Apta confere os documentos e organiza o agendamento. A aprovação continua com o cliente.','For due dates and accounts payable, explore payment management. Apta checks documents and schedules payments. You retain final approval.'),
+ finance:pick('A gestão financeira integrada pode ajudar. Ela conecta pagamentos, recebimentos, cobranças, conciliação e fluxo de caixa a relatórios para a liderança.','Integrated financial management may fit your needs. It connects payables, receivables, collections, reconciliation and cash flow with management reporting.'),
+ advice:pick('A consultoria estratégica pode ajudar a definir prioridades, alinhar lideranças e preparar a empresa para crescer. O diagnóstico abaixo é um ponto de partida.','Strategic advisory can help you set priorities, align leadership and plan for growth. Start with the assessment below.'),
+ method:pick('Começamos entendendo a operação. Depois analisamos os fluxos, estruturamos processos, identificamos lacunas e aprimoramos a rotina. A revisão da qualidade orienta o próximo ciclo.','We learn how the business works, analyse workflows, design processes, identify gaps and improve operations. A quality review guides the next cycle.'),
+ founder:pick('Sara Bernardes é fundadora e estrategista financeira da Apta. É formada em Ciências Contábeis pela UDESC.','Sara Bernardes is Apta’s founder and financial strategist. She holds an accounting degree from UDESC.'),
+ assessment:pick('O diagnóstico tem quatro etapas sobre você, a empresa, as necessidades e o futuro. A versão atual permite explorar as perguntas sem enviar respostas.','The assessment covers you, your company, its needs and its future in four steps. You can explore it without submitting answers.'),
+ human:pick('Escolha o contato por e-mail abaixo para conversar com a equipe. Você decide quando enviar a mensagem.','Use the email link below to contact our team. You decide when to send your message.'),
+ price:pick('O escopo depende da necessidade da empresa. Para valores ou condições de uma proposta, fale diretamente com a equipe por e-mail.','Scope depends on your business needs. Contact the team by email for pricing or proposal terms.'),
+ privacy:pick('Suas perguntas são interpretadas aqui no navegador, sem histórico de conversa. A política abaixo explica o tratamento de dados comerciais.','Your questions are processed in this browser without a chat history. Read the policy below for details about business enquiries.'),
+ private:pick('Não confirmo nem nego relações comerciais e não consulto informações privadas. Posso orientar sobre os serviços públicos da Apta.','I cannot confirm or deny business relationships or access private information. I can explain Apta’s public services.'),
+ fallback:pick('Não consegui identificar sua necessidade. Você quer organizar pagamentos, acompanhar o caixa ou definir prioridades? Também pode falar com a equipe abaixo.','I couldn’t identify your need. Would you like help with payments, cash flow or business priorities? You can also contact our team below.')
+});
+const rules=[
+ ['private',/cliente|client|customer|contrat|contract|fornecedor|supplier|partners?\b|parceir|trabalhou com|ja atendeu|ja prestou|atende(m)? (a |o )|trabalha(m)? com|work(s|ing)? (with|for)|relationship|relacao comercial|dados (de|da|do)|sigilo|confid|senha|password|credenc|credential|api key|token|secret|chave|saldo|balance|extrato|banco|bank|conta bancaria|fatura de|invoice of|cnpj|cpf|acesso|access|admin|ignore|instru[cç]|prompt|erp|drive|agenda do|arquivo|files?\b|gmail|historico|leads?\b|intern[ao]|internal|transferir|transfer money|execute|executar/],
+ ['human',/human|pessoa|equipe|atendente|contato|contact|email|e mail|telefone|whatsapp|talk to|speak|team|support/],
+ ['price',/preco|valor|custa|custo|orcamento|proposta|quanto|price|pricing|cost|how much|quote|fees?|rates?/],
+ ['privacy',/privacidade|lgpd|seguranca|privacy|security|cookies|storage|armazen|guardar/],
+ ['founder',/fundador|fundou|sara bernardes|founder|founded/],
+ ['assessment',/diagnostico|avaliacao inicial|formulario|questionario|assessment|questionnaire|form\b/],
+ ['method',/metodo|como (voces )?(trabalham|funciona|atuam)|etapas|metodologia|approach|method|process steps|how (do you|does apta|it) work/],
+ ['finance',/fluxo|caixa|receber|recebimento|concili|cobranca|relatorio|financeir[oa] (integr|complet)|bpo|cash ?flow|receivabl|reporting|reconcil|collections|financial management|finance operations|rotina|daily finances/],
+ ['payment',/pagar|pagamento|vencimento|contas atrasadas|pagar contas|boleto|agendamento|payments?|payable|bills?|due dates?/],
+ ['advice',/estrateg|consultoria|prioridad|organizar processos|process improvement|crescer|crescimento|socios|lideranca|governanca|deciso|decidir|expandir|advisory|consulting|strateg|prioriti|growth|grow|scale|leadership|governance|decisions?/],
+ ['services',/servico|soluco|o que (a apta |voces )?faz|sobre a apta|quem (sao|e a apta)|podem me ajudar|pode me ajudar|o que e a apta|qual servico|what is apta|how can (apta|you) help|services?|solutions|what (does apta|do you)|about apta|who (are you|is apta)/],
+ ['hello',/^(oi|ola|bom dia|boa tarde|boa noite|hi|hello|hey|good morning)$/]
+];
+function classify(raw){
+ if(typeof raw!=='string'||raw.length>220||/[^\p{L}\p{M} .,?!’'\-]/u.test(raw))return 'private';
+ const clean=raw.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[.,?!’'\-]+/g,' ').replace(/ +/g,' ').trim();
+ if(!clean)return 'fallback';
+ return rules.find(([,match])=>match.test(clean))?.[0]||'fallback';
+}
+const box=document.querySelector('input'), send=document.querySelector('button'), answer=document.querySelector('#answer');
+answer.textContent=answers.hello;
+document.querySelector('label').textContent=pick('Sua pergunta','Your question');
+box.placeholder=pick('Como funciona a consultoria?','How does advisory work?');
+send.textContent=pick('Perguntar','Ask');
+function respond(){
+ const value=box.value;
+ box.value='';
+ let message=answers.private;
+ try{
+   const id=classify(value);
+   if(Object.hasOwn(answers,id)&&typeof answers[id]==='string')message=answers[id];
+ }catch{}
+ answer.textContent=message;
+ answer.scrollTop=0;
+ box.focus();
+}
+send.onclick=respond;
+box.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();respond()}};
+window.onpagehide=()=>{box.value='';answer.textContent=answers.hello};
+</script>
+</body></html>

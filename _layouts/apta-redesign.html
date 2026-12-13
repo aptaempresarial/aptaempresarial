@@ -11,7 +11,7 @@
 </head>
 <body id="top">
 <header>
-<a class="brand" href="{{ page.home }}"><img src="/assets/img/logos/aptaempresarial/Logo Apta Flat.png" alt="Apta Empresarial"></a>
+<a class="brand" href="{{ page.home }}"><img src="/assets/img/logos/aptaempresarial/Logo%20Apta%20Flat.png" alt="Apta Empresarial"></a>
 <nav aria-label="{{ page.navigation }}">
 <a href="{{ page.home }}#solutions">{{ page.solutions }}</a>
 <a href="{{ page.home }}#method">{{ page.method }}</a>
@@ -32,12 +32,14 @@
 <dialog aria-label="{{ page.hanna }}">
 <div class="ribbon"><button type="button" class="close" aria-label="{{ page.close }}">×</button><strong>{{ page.hanna }}</strong></div>
 <div class="options">
-<b>{{ page.mode }}</b>
-<p>{{ page.warning }}</p>
+<b>{% if page.lang == "en" %}Automated support · Local rules{% else %}Atendimento automatizado · Regras locais{% endif %}</b>
+<p>{% if page.lang == "en" %}No chat history. Please keep personal and financial details private.{% else %}Sem histórico de conversa. Não informe dados pessoais ou financeiros.{% endif %}</p>
+{% capture local_assistant %}{% include hanna.html %}{% endcapture %}
+<iframe sandbox="allow-scripts" referrerpolicy="no-referrer" title="{{ page.hanna }}" data-assistant="{{ local_assistant | escape }}"></iframe>
 <a href="{{ page.home }}#solutions">{{ page.solutions }} →</a>
 <a href="{{ page.advice }}#diagnosis">{{ page.diagnostic }} →</a>
 <a href="mailto:{{ site.email }}">{{ page.human }} ↗</a>
-<small>{{ site.email }}</small>
+
 <a href="{{ page.policy }}">{{ page.privacy }}</a>
 </div>
 </dialog>

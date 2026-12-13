@@ -56,3 +56,14 @@ exclude:
   - .sass-cache
   - .jekyll-cache
   - gemfiles
+
+  - Jenkinsfile
+  - amplify.yml
+  - LICENSE
+  - assets
+include:
+  - assets/css/apta-redesign.css
+  - assets/css/privacy.css
+  - assets/js/apta.js
+  - assets/img/sara-cargnin.webp
+  - assets/img/logos/aptaempresarial/Logo Apta Flat.png

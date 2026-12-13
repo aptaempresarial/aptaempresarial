@@ -1,7 +1,15 @@
 'use strict';
 for (const launcher of document.querySelectorAll('.launch')) {
   const dialog = launcher.nextElementSibling;
-  launcher.onclick = () => dialog.showModal();
+  const assistant = dialog.querySelector('[data-assistant]');
+  launcher.onclick = () => {
+    assistant.srcdoc = assistant.dataset.assistant;
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  };
+  const clear = () => assistant.removeAttribute('srcdoc');
+  dialog.addEventListener('close', clear);
+  window.addEventListener('pagehide', () => {dialog.close(); clear()});
   dialog.querySelector('.close').onclick = () => dialog.close();
   dialog.querySelectorAll('a').forEach(a => a.addEventListener('click', () => dialog.close()));
   dialog.addEventListener('click', e => {
