@@ -5,9 +5,9 @@
 .policy-intro p{max-width:795px;margin:0;color:#395169}
 .policy-intro p:first-of-type{font:normal clamp(21px,2vw,27px)/1.35 Georgia,serif;color:#17334f;border-left:3px solid #daa520;padding-left:20px;margin-bottom:16px}
 .policy .reading{display:grid;grid-template-columns:28% minmax(0,1fr);gap:7%;margin:auto;max-width:1160px;width:88%;padding:54px 0}
-.policy aside{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 72px);overflow:auto}
+.policy aside{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 58px);overflow:auto}
 .policy aside .eyebrow{margin-bottom:14px}
-.policy aside a{display:flex;gap:12px;padding:12px 3px;border-top:1px solid #dae3ed;font-size:15px;line-height:1.45}
+.policy aside a{display:grid;grid-template-columns:2em minmax(0,1fr);align-items:start;gap:12px;padding:12px 3px;border-top:1px solid #dae3ed;font-size:15px;line-height:1.45}
 .policy aside a:hover,.policy aside a:focus-visible{color:#0f4d92;text-decoration:underline;text-underline-offset:4px}
 .policy aside a:focus-visible{outline-offset:-3px}
 .policy span{flex:0 0 2em;white-space:nowrap;overflow-wrap:normal;word-break:normal;font:700 13px/1.6 Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.08em;color:#0f4d92}
@@ -34,3 +34,6 @@
 
 
 .policy section p a{color:#0f4d92;text-decoration:underline;text-underline-offset:3px}
+
+.policy time{display:block;font-size:14px;color:#395169;margin-top:18px}
+.policy aside a span{white-space:nowrap;min-width:2em;line-height:1.65}
