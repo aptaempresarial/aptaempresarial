@@ -7,6 +7,7 @@
 <title>{{ page.title }} | Apta Empresarial</title>
 <link rel="stylesheet" href="/assets/css/apta-redesign.css">
 <script defer src="/assets/js/apta.js"></script>
+{% if page.privacy_page %}<link rel="stylesheet" href="/assets/css/privacy.css">{% endif %}
 </head>
 <body id="top">
 <header>
@@ -23,7 +24,7 @@
 <footer>
 <span>© {{ site.time | date: '%Y' }} Apta Empresarial</span>
 <a href="mailto:{{ site.email }}">{{ site.email }}</a>
-<a href="{{ page.policy }}">{{ page.privacy }}</a>
+<a href="{{ page.policy }}">{% if page.lang == "en" %}Privacy &amp; Security{% else %}Privacidade e Segurança{% endif %}</a>
 <a href="#top">{{ page.back }} ↑</a>
 </footer>
 <button type="button" class="launch" aria-haspopup="dialog" aria-label="{{ page.hanna }}">
