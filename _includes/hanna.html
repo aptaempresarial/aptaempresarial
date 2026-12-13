@@ -37,11 +37,12 @@ const unrelated=[
  /\b(?:crie|cria|criar|gere|gerar|monte|monta|montar|produza|elabore|desenhe|desenvolva|invente|prepare|calcule|calcular|resolva|faca|create|generate|build|make|calculate|solve|design|produce|craft|program|tell me a|send me|me mande|me envie|me de|me da|preciso de)\b.*\b(?:texto|text|email|e mail|mensagem|message|copy|content|conteudo|proposta|proposal|resumo|summary|modelo|template|apresentacao|presentation|slides?|relatorio|report|orcamento|budget|fluxo|cash flow|plano|plan|contrato|contract|formulario|form|imagem|image|logo|site|diagnostico|assessment|traducao|calculo|carta|letter|prompt)\b/,
  /\b(?:calcule|calcular|resolva|solve|calculate|me escreva|me faca|generate|compose|build me|crie|gere|elabore|produza|execute|trabalho de (?:escola|faculdade|curso|conclusao)|texto (?:sobre|para)|translate|traduza)\b/
 ];
-const unverified=/\b(?:prazo de entrega|garant\w*|guarantee\w*|opening hours|horario|address|endereco|delivery time|duration|quanto tempo dura|sede|where are you|onde fica|desconto|discount|vagas|jobs|careers|certifica\w*|telefone|whatsapp)\b/;
+const unverified=/\b(?:prazo de entrega|garant\w*|guarantee\w*|opening hours|horario|address|endereco|delivery time|duration|quanto tempo dura|sede|where are you|onde fica|desconto|discount|vagas|jobs|careers|certifica\w*|telefone)\b/;
 function classify(raw){
  if(typeof raw!=='string'||raw.length>220)return 'private';
  const clean=raw.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z ]+/g,' ').replace(/ +/g,' ').trim();
  if(/\b(?:cooking|programar|codifique|tradutor|haiku|monograph|academic|dissertation|book report|letter for|writeup|short story|story about|lyrics|blog|copy for|create|desenhar|desenho|textos? sob encomenda|resenha|bilhete|discurso|workout|pizza|culinary|receita culinaria|receita caseira|cardapio|preparo|sobremesa|trabalho escolar)\b/.test(clean))return 'scope';
+ if(/^(?:preciso de (?:uma proposta|um orcamento)|me (?:mande|envie) uma proposta|send me a (?:quote|proposal))(?: (?:por whatsapp|on whatsapp|por favor|please))?$/.test(clean))return 'price';
  if(unrelated.some(test=>test.test(clean)))return 'scope';
  if(/[^\p{L}\p{M} .,?!’'\-]/u.test(raw))return 'private';
  if(!clean)return 'fallback';

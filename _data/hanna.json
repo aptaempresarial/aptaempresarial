@@ -113,9 +113,9 @@
     "human": {
       "source": "home",
       "next": "human",
-      "pt": "Escolha o contato por e-mail abaixo para conversar com a equipe. Você decide quando enviar a mensagem.",
-      "en": "Use the email link below to contact our team. You decide when to send your message.",
-      "match": "\\b(?:humano|humana|human|pessoa|atendente|contato|contact|email|e mail|telefone|whatsapp|team|support)\\b|falar com|talk to|speak to|atendimento pessoal",
+      "pt": "Você pode conversar com a equipe pelo WhatsApp ou por e-mail. No WhatsApp, você revisa a mensagem antes de enviar. Esta conversa não é transferida.",
+      "en": "Chat with our team on WhatsApp or contact us by email. You can review the WhatsApp message before sending it. This conversation stays here.",
+      "match": "\\b(?:humano|humana|human|pessoa|atendente|contato|contact|email|e mail|telefone|whatsapp|team|support)\\b|falar com|talk to|speak to|atendimento pessoal|whats app|falar com a apta",
       "questions": {
         "pt": "Quero falar com a equipe",
         "en": "Can I speak to someone?"
@@ -124,9 +124,9 @@
     "price": {
       "source": "home",
       "next": "human",
-      "pt": "O escopo depende da necessidade da empresa. Para valores ou condições de uma proposta, fale diretamente com a equipe por e-mail.",
-      "en": "Scope depends on your business needs. Contact the team by email for pricing or proposal terms.",
-      "match": "preco|valor da consultoria|custa|custo|orcamento|proposta|quanto cobram|price|pricing|cost|how much|quote|\\bfees?\\b|\\brates?\\b",
+      "pt": "O escopo depende das necessidades da empresa. Para solicitar uma proposta, fale com a equipe pelo WhatsApp ou por e-mail.",
+      "en": "The scope depends on your business needs. To request a proposal, contact our team on WhatsApp or by email.",
+      "match": "preco|valor da consultoria|custa|custo|orcamento|proposta|quanto cobram|price|pricing|cost|how much|quote|\\bfees?\\b|\\brates?\\b|proposal",
       "questions": {
         "pt": "Quanto custa a consultoria?",
         "en": "How much does advisory cost?"
@@ -153,8 +153,8 @@
     "fallback": {
       "source": "home",
       "next": "human",
-      "pt": "Sou a Hanna, assistente virtual da Apta. Posso explicar nossos serviços, o método de trabalho e o diagnóstico. Para uma dúvida sobre a Apta que eu não consiga esclarecer, fale com a equipe abaixo.",
-      "en": "I’m Hanna, Apta’s virtual assistant. I can explain our services, approach and business assessment. For other questions about Apta, please contact our team below.",
+      "pt": "Sou a Hanna, assistente virtual da Apta. Posso explicar nossos serviços, o método de trabalho e o diagnóstico. Para uma dúvida sobre a Apta que eu não consiga esclarecer, fale com a equipe pelo WhatsApp ou por e-mail.",
+      "en": "I’m Hanna, Apta’s virtual assistant. I can explain our services, approach and business assessment. For other questions about Apta, please contact our team on WhatsApp or by email.",
       "match": ""
     },
     "comparison": {
@@ -446,8 +446,8 @@
     "scope": {
       "source": "home",
       "next": "human",
-      "pt": "Minha função é orientar sobre a Apta. Posso explicar a gestão financeira, a consultoria ou o diagnóstico empresarial. Para outras dúvidas sobre a Apta, fale com a equipe abaixo.",
-      "en": "I’m here to help with Apta’s services. I can explain financial management, advisory or the business assessment. For other questions about Apta, contact our team below.",
+      "pt": "Minha função é orientar sobre a Apta. Posso explicar a gestão financeira, a consultoria ou o diagnóstico empresarial. Para outras dúvidas sobre a Apta, fale com a equipe pelo WhatsApp ou por e-mail.",
+      "en": "I’m here to help with Apta’s services. I can explain financial management, advisory or the business assessment. For other questions about Apta, contact our team on WhatsApp or by email.",
       "match": ""
     }
   },

@@ -43,4 +43,4 @@ human: "Falar com a equipe por e-mail"
 <section class="profile contact"><div>
 <h2>Sara Bernardes</h2>Fundadora & Estrategista Financeira</div><a class="more" href="/sobre/">Conheça a fundadora →</a></section>
 <section id="contact">
-<h2>O que sua empresa precisa decidir agora?</h2><a class="btn" href="/consultoria/#diagnosis">Iniciar uma conversa estratégica →</a><br><a class="btn" href="mailto:contato@aptaempresarial.com.br">Fale com a Apta →</a></section>
+<h2>O que sua empresa precisa decidir agora?</h2><div class="contact-actions"><a class="btn" href="/consultoria/#diagnosis">Iniciar uma conversa estratégica →</a><a class="btn" href="mailto:contato@aptaempresarial.com.br">Fale por e-mail →</a>{% include whatsapp.html button=true %}</div></section>

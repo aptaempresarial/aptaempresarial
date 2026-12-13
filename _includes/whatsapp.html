@@ -1,0 +1,8 @@
+{% if page.lang == "en" %}
+  {% assign wa_label = "Chat on WhatsApp" %}
+  {% assign wa_text = "Hello! I found Apta Empresarial through your website and would like to learn more about your services." %}
+{% else %}
+  {% assign wa_label = "Conversar pelo WhatsApp" %}
+  {% assign wa_text = "Olá! Conheci a Apta Empresarial pelo site e gostaria de saber mais sobre os serviços." %}
+{% endif %}
+<a class="whatsapp{% if include.button %} btn{% endif %}" href="https://wa.me/5547991207077?text={{ wa_text | url_encode | replace: '+', '%20' }}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">{{ wa_label }}</a>
