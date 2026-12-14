@@ -104,6 +104,7 @@ for (const launcher of document.querySelectorAll('.launch')) {
     }
     if(!dialog.open||!review.hidden)return;
     if(data==='activity'){touch();return}
+    if(data==='handoff'){open.click();return}
     if(data?.type==='turn'&&typeof data.text==='string'&&data.text.length<=220&&
         typeof data.id==='string'&&/^[a-zA-Z]{1,32}$/.test(data.id)){
       state.turns.push({id:data.id,text:data.text});
