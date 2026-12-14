@@ -73,10 +73,15 @@ for (const launcher of document.querySelectorAll('.launch')) {
     state.at=Date.now();
     persist();
   }
+  function fitChat(){const v=window.visualViewport;dialog.style.setProperty('--chat-height',(v?.height||window.innerHeight)+'px');dialog.style.setProperty('--chat-top',(v?.offsetTop||0)+'px');if(dialog.open)assistant.contentWindow.postMessage('scroll','*')}
+  window.visualViewport?.addEventListener('resize',fitChat);
+  window.visualViewport?.addEventListener('scroll',fitChat);
+  window.addEventListener('resize',fitChat);
   launcher.onclick=()=>{
     expire();
     if(!assistant.hasAttribute('srcdoc'))assistant.srcdoc=assistant.dataset.assistant;
     dialog.showModal();
+    fitChat();
     dialog.scrollTop=0;
     assistant.contentWindow.postMessage('scroll','*');
   };
