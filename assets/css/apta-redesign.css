@@ -200,3 +200,6 @@ dialog{width:min(410px,100vw - 28px);overscroll-behavior:contain}
 .options p{clear:both;font-size:13px;margin-bottom:10px}
 .options iframe{height:clamp(292px,42dvh,420px)}
 dialog .ribbon{position:sticky;top:0;z-index:1}
+
+.chat-links{margin:4px 0 0}.chat-links summary{font-size:13px;padding:5px 0}.chat-links[open]{max-height:140px;overflow:auto}
+@media(max-width:760px){dialog[open]{display:flex;flex-direction:column;inset:var(--chat-top,0px) 0 auto 0;width:100%;height:var(--chat-height,100dvh);max-height:none;border-radius:0;overflow:hidden}.ribbon{flex:none;padding:10px 16px}.options:not([hidden]){display:flex;flex-direction:column;flex:1;min-height:0;padding:8px 12px;overflow:hidden}.options .restart{align-self:flex-end;float:none}.options p{margin:2px 0 5px}.options iframe{flex:1;min-height:0;height:auto}.chat-links{flex:none}.handoff:not([hidden]){flex:1;min-height:0;overflow:auto}}
