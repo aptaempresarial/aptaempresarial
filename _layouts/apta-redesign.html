@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="index,follow">
 <title>{{ page.title }} | Apta Empresarial</title>
-<link rel="stylesheet" href="/assets/css/apta-redesign.css?v=chat2">
-<script defer src="/assets/js/apta.js?v=chat2"></script>
+<link rel="stylesheet" href="/assets/css/apta-redesign.css?v=chat3">
+<script defer src="/assets/js/apta.js?v=chat3"></script>
 {% if page.privacy_page %}<link rel="stylesheet" href="/assets/css/privacy.css">{% endif %}
 </head>
 <body id="top">
@@ -37,12 +37,14 @@
 <p>{% if page.lang == "en" %}Temporary chat in this tab. Please keep personal and financial details private.{% else %}Conversa temporária nesta aba. Não informe dados pessoais ou financeiros.{% endif %}</p>
 {% capture local_assistant %}{% include hanna.html %}{% endcapture %}
 <iframe sandbox="allow-scripts" referrerpolicy="no-referrer" title="{{ page.hanna }}" data-assistant="{{ local_assistant | escape }}"></iframe>
+<details class="chat-links"><summary>{% if page.lang == "en" %}More options{% else %}Mais opções{% endif %}</summary>
 <a href="{{ page.home }}#solutions">{{ page.solutions }} →</a>
 <a href="{{ page.advice }}#diagnosis">{{ page.diagnostic }} →</a>
 <a href="mailto:{{ site.email }}">{{ page.human }} ↗</a>
 <button class="review-wa" type="button">{% if page.lang == "en" %}Chat on WhatsApp{% else %}Conversar pelo WhatsApp{% endif %} ↗</button>
 
 <a href="{{ page.policy }}">{{ page.privacy }}</a>
+</details>
 </div>
 {% assign english = false %}{% if page.lang == "en" %}{% assign english = true %}{% endif %}
 <div class="handoff" hidden>
