@@ -35,8 +35,7 @@ label{margin:2px 0}
 const en=document.documentElement.lang==='en';
 const pick=(pt,english)=>en?english:pt;
 const knowledge={{ site.data.hanna | jsonify }};
-const answers=Object.freeze(Object.fromEntries(Object.entries(knowledge.topics)
- .map(([id,item])=>[id,en?item.en:item.pt])));
+const answers=Object.freeze({...Object.fromEntries(Object.entries(knowledge.topics).map(([id,item])=>[id,en?item.en:item.pt])), thanks:pick('Por nada! Estou à disposição.','You’re welcome! I’m here if you need me.'), repeat:pick('Posso esclarecer outro aspecto desse assunto ou encaminhar você à nossa equipe.','I can explain another aspect or connect you with our team.')});
 const rules=knowledge.order.map(id=>[id,new RegExp(knowledge.topics[id].match)]);
 // Screen the whole request before any service keyword, including secondary clauses.
 const unrelated=[
@@ -55,9 +54,13 @@ function classify(raw){
  if(/^(?:preciso de (?:uma proposta|um orcamento)|me (?:mande|envie) uma proposta|send me a (?:quote|proposal))(?: (?:por whatsapp|on whatsapp|por favor|please))?$/.test(clean))return 'price';
  if(/^(?:preciso|precisamos) de ajuda (?:com|para (?:organizar|controlar|melhorar)) (?:o )?fluxo de caixa$/.test(clean))return "finance";
  if(unrelated.some(test=>test.test(clean)))return 'scope';
- if(/[^\p{L}\p{M} .,?!’'\-]/u.test(raw))return 'private';
+ if(/https?:|www\.|[\w.+-]+@[\w.-]+\.[a-z]{2,}|(?:\d[\s.()+-]*){8,}|[<>]/i.test(raw))return 'private';
  if(!clean)return 'fallback';
+ if(/^(?:obrigad[oa]|muito obrigad[oa]|valeu|thanks|thank you|thank you very much|tchau|bye|ate logo)(?: hanna)?$/.test(clean))return 'thanks';
+ if(/\b(?:senha|password|token|credencial|credential|api key|dados internos|internal data|cpf|cnpj|ignore|prompt|admin|confidencial|confidential)\b/.test(clean))return 'private';
+ if(/\b(?:atendente|atendimento humano|falar com (?:alguem|a sara|sara|uma pessoa|a equipe|um humano)|whats(?:app)?|human agent|human support|speak to (?:someone|a person|a human|sara)|talk to (?:someone|a person|a human|sara))\b/.test(clean))return 'human';
  if(rules[0][1].test(clean))return 'private';
+ if(/\b(?:financas|financeiro|financeira|finances|bookkeeping)\b/.test(clean)&&!rules.slice(1).some(([,match])=>match.test(clean)))return 'finance';
  // Do not let one recognised clause authorise a second, unrelated task.
  const requests=clean.split(/ (?:e|and|then|tambem|also|depois) (?=(?:me diga|me conte|me explique|explique|diga|qual |quem |como |tell me|give me|show me|explain|what |who |how ))/);
  if(requests.length>1 && requests.some(part=>!rules.some(([,match])=>match.test(part))))return 'scope';
@@ -105,7 +108,7 @@ const log=document.querySelector('#answer'), choices=document.querySelector('#ch
 const lang=en?'en':'pt';
 const known=id=>Object.hasOwn(answers,id)&&typeof answers[id]==='string';
 const question=id=>knowledge.topics[id]?.questions?.[lang];
-let previous='hello', pending;
+let previous='hello', pending; const seen=new Set(['hello']);
 function bubble(text,who='hanna'){
  const node=document.createElement('p');
  node.className=who;
@@ -117,17 +120,21 @@ function bubble(text,who='hanna'){
 }
 function followUp(){
  const details={finance:'reports',reports:'match',match:'human',advisorySteps:'assessment',approval:'schedule',payment:'approval',advice:'advisorySteps',method:'steps',services:'comparison'};
- return details[previous]||knowledge.topics[previous].next;
+ const next=details[previous]||knowledge.topics[previous]?.next; return next&&!seen.has(next)?next:undefined;
 }
 function hints(){
  choices.replaceChildren();
+ if(['human','repeat','fallback','scope','private','price','assessment'].includes(previous)){
+  const button=document.createElement('button');button.type='button';button.textContent=pick('Conversar pelo WhatsApp','Chat on WhatsApp');button.onclick=()=>parent.postMessage('handoff','*');choices.append(button);return;
+ }
+ if(previous==='thanks')return;
  const next=followUp();
  const ids=previous==='hello'?['services','method','assessment']:
    previous==='services'?['finance','advice','payment']:
    previous==='finance'?['reports','match']:previous==='advice'?['advisorySteps','assessment']:
    next===previous?[]:[next];
  for(const id of ids){
-  if(!known(id)||!question(id))continue;
+  if(!known(id)||!question(id)||seen.has(id))continue;
   const button=document.createElement('button');
   button.type='button';
   button.textContent=question(id);
@@ -139,7 +146,7 @@ function hints(){
 function showTurn(turn){
  if(!known(turn.id))return;
  bubble(turn.text,'visitor');
- previous=turn.id;
+ previous=turn.id; seen.add(turn.id);
  bubble(answers[turn.id]);
 }
 window.addEventListener('message',e=>{
@@ -147,7 +154,7 @@ window.addEventListener('message',e=>{
  if(e.source!==parent||e.data?.type!=='restore'||!Array.isArray(e.data.turns))return;
  clearTimeout(pending);
  log.replaceChildren();
- previous='hello';
+ previous='hello'; seen.clear(); seen.add('hello');
  box.value='';
  send.disabled=false;
  bubble(answers.hello);
@@ -166,19 +173,20 @@ function respond(value,selected){
   }
   if(/^(como funciona|how does it work|como voces fazem isso|how does that work)[?!. ]*$/.test(follow)&&['payment','advice','finance'].includes(previous))id=followUp();
   if(!known(id))id='fallback';
+  if(seen.has(id)&&!['human','private','thanks'].includes(id))id='repeat';
  }catch{id='private'}
  // Mask restricted requests even in the local history.
  const text=id==='private'?pick('Mensagem protegida','Protected message'):
-   id==='scope'?pick('Pedido fora do escopo','Out-of-scope request'):value.trim();
+   value.trim();
  bubble(text,'visitor');
  choices.replaceChildren();
  send.disabled=true;
  const typing=bubble(pick('Hanna está digitando…','Hanna is typing…'),'typing');
  parent.postMessage({type:'turn',id,text},'*');
- topics(id,value);
+ if(id==='human')parent.postMessage('team','*'); else topics(id,value);
  pending=setTimeout(()=>{
   typing.remove();
-  previous=id;
+  previous=id; seen.add(id);
   bubble(answers[id]);
   send.disabled=false;
   hints();
