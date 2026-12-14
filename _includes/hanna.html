@@ -191,10 +191,11 @@ function respond(value,selected){
   send.disabled=false;
   hints();
  },Math.min(12000,Math.max(900,Math.round(350+Array.from(answers[id]).length/(12+Math.random()*8)*1000))));
- if(!matchMedia('(pointer: coarse)').matches)box.focus();
+ if(matchMedia('(pointer: coarse)').matches){box.blur();send.blur()}else box.focus();
 }
 send.onclick=()=>respond(box.value);
 box.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();respond(box.value)}};
+window.addEventListener('resize',()=>{log.scrollTop=log.scrollHeight});
 box.oninput=()=>parent.postMessage('activity','*');
 parent.postMessage('ready','*');
 </script>
