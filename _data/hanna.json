@@ -102,8 +102,8 @@
     "assessment": {
       "source": "advice",
       "next": "human",
-      "pt": "O diagnóstico tem quatro etapas sobre você, a empresa, as necessidades e o futuro. O formulário não envia suas respostas. Para conversar com a equipe, escolha e-mail ou WhatsApp.",
-      "en": "The assessment covers you, your company, its needs and its future in four steps. The form does not send your answers. Choose email or WhatsApp to contact our team.",
+      "pt": "Para iniciar o diagnóstico, fale com a equipe por e-mail ou WhatsApp. Conte o que motivou sua busca e o que gostaria de mudar na empresa.",
+      "en": "To start an assessment, contact us by email or WhatsApp. Tell us what prompted your enquiry and what you would like to change in your business.",
       "match": "diagnostico|avaliacao inicial|formulario|questionario|assessment|questionnaire|form\\b",
       "questions": {
         "pt": "Como funciona o diagnóstico?",
@@ -135,8 +135,8 @@
     "privacy": {
       "source": "privacy",
       "next": "human",
-      "pt": "O atendimento é automatizado. Cada resposta substitui a anterior e, ao fechar a janela, o conteúdo é apagado. Só o resumo que você decidir compartilhar pode acompanhar a mensagem no WhatsApp. A Apta não guarda a conversa.",
-      "en": "This service is automated. Each reply replaces the last one. Closing the window clears the content. Only a summary you choose to share can accompany your WhatsApp message. Apta does not keep a chat history.",
+      "pt": "A conversa fica nesta aba por até 30 minutos de inatividade. Você pode apagá-la a qualquer momento. O resumo para o WhatsApp é opcional e pode ser revisado antes de abrir o aplicativo.",
+      "en": "The conversation stays in this tab until you clear it or leave it idle for 30 minutes. You can review the optional summary before opening WhatsApp.",
       "match": "privacidade|lgpd|seguranca|privacy|security|cookies|storage|armazen|guardar|hanna|chat|conversa|conversation",
       "questions": {
         "pt": "Como funciona a Hanna?",
@@ -402,8 +402,8 @@
     "diagnosisData": {
       "source": "advice",
       "next": "assessment",
-      "pt": "O diagnóstico aborda sua função, o momento da empresa, as necessidades e a mudança que você gostaria de ver nos próximos 12 meses. A verificação dos campos não envia suas respostas.",
-      "en": "The assessment covers your role, the company’s stage, its needs and the change you want over the next 12 months. Checking the fields does not send your answers.",
+      "pt": "Você pode começar descrevendo o momento da empresa e o desafio que quer resolver. Use o e-mail ou WhatsApp para falar com a equipe. Não envie documentos confidenciais.",
+      "en": "Start with your current business situation and the challenge you want to address. Contact the team by email or WhatsApp. Please leave out confidential documents.",
       "match": "(?:formulario|diagnostico).*(?:pergunta|envia|preench)|(?:assessment|form).*(?:ask|submit|send)|preencher o diagnostico",
       "questions": {
         "pt": "O que o formulário pergunta?",

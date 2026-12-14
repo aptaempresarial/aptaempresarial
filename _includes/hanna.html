@@ -15,9 +15,19 @@ input{width:0;flex:1;color:#17334f}
 button{background:#103c70;color:white;cursor:pointer}
 :focus-visible{outline:2px solid #805400;outline-offset:-3px}
 button:focus-visible{outline-color:#ffda85}
+body{height:100dvh;display:flex;flex-direction:column;padding:2px}
+#answer{background:white;max-height:none;min-height:0;flex:1;border:0;padding:0 4px;display:block;margin:0;overflow-wrap:anywhere;overscroll-behavior:contain}
+#answer p{width:fit-content;max-width:92%;padding:9px 12px;border-radius:12px 12px 12px 2px;background:#f1f5fa;margin:0 0 7px}
+#answer .visitor{margin-left:auto;background:#103c70;color:white;border-radius:12px 12px 2px 12px}
+#answer .typing{font-style:italic;color:#425c76}
+#choices{display:flex;flex-wrap:wrap;gap:4px;padding:5px 0;max-height:76px;overflow:auto}
+#choices button{background:white;border:1px solid #92aac4;color:#103c70;font-size:13px;text-align:left;padding:5px 9px}
+#choices button:focus-visible{outline-color:#805400}
+label{margin:2px 0}
 </style></head>
 <body>
-<p id="answer" role="status" aria-live="polite" tabindex="0"></p>
+<div id="answer" role="log" aria-live="polite" tabindex="0"></div>
+<div id="choices"></div>
 <label for="question"></label>
 <div><input id="question" maxlength="220" autocomplete="off" autocapitalize="off" spellcheck="false" translate="no"><button type="button"></button></div>
 <script>
@@ -54,12 +64,11 @@ function classify(raw){
  if(unverified.test(clean))return 'fallback';
  return rules.find(([,match])=>match.test(clean))?.[0]||'fallback';
 }
-const box=document.querySelector('input'), send=document.querySelector('button'), answer=document.querySelector('#answer');
-answer.textContent=answers.hello;
+const box=document.querySelector('input'), send=document.querySelector('input + button');
 document.querySelector('label').textContent=pick('Sua pergunta','Your question');
 box.placeholder=pick('Como funciona a consultoria?','How does advisory work?');
 send.textContent=pick('Perguntar','Ask');
-// Only category identifiers may leave this sandbox. Never forward the question.
+// Commercial summary accepts predefined categories only.
 function topics(id,raw){
  if(['private','scope','fallback','hello'].includes(id))return;
  const s=raw.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
@@ -92,20 +101,93 @@ function topics(id,raw){
   if(match.test(s))parent.postMessage(tag,'*');
  }
 }
-function respond(){
- const value=box.value;
+const log=document.querySelector('#answer'), choices=document.querySelector('#choices');
+const lang=en?'en':'pt';
+const known=id=>Object.hasOwn(answers,id)&&typeof answers[id]==='string';
+const question=id=>knowledge.topics[id]?.questions?.[lang];
+let previous='hello', pending;
+function bubble(text,who='hanna'){
+ const node=document.createElement('p');
+ node.className=who;
+ node.textContent=text;
+ log.append(node);
+ while(log.children.length>81)log.firstChild.remove();
+ log.scrollTop=log.scrollHeight;
+ return node;
+}
+function followUp(){
+ const details={finance:'reports',reports:'match',match:'human',advisorySteps:'assessment',approval:'schedule',payment:'approval',advice:'advisorySteps',method:'steps',services:'comparison'};
+ return details[previous]||knowledge.topics[previous].next;
+}
+function hints(){
+ choices.replaceChildren();
+ const next=followUp();
+ const ids=previous==='hello'?['services','method','assessment']:
+   previous==='services'?['finance','advice','payment']:
+   previous==='finance'?['reports','match']:previous==='advice'?['advisorySteps','assessment']:
+   next===previous?[]:[next];
+ for(const id of ids){
+  if(!known(id)||!question(id))continue;
+  const button=document.createElement('button');
+  button.type='button';
+  button.textContent=question(id);
+  button.onclick=()=>respond(question(id),id);
+  choices.append(button);
+ }
+ log.scrollTop=log.scrollHeight;
+}
+function showTurn(turn){
+ if(!known(turn.id))return;
+ bubble(turn.text,'visitor');
+ previous=turn.id;
+ bubble(answers[turn.id]);
+}
+window.addEventListener('message',e=>{
+ if(e.source===parent&&e.data==='scroll')log.scrollTop=log.scrollHeight;
+ if(e.source!==parent||e.data?.type!=='restore'||!Array.isArray(e.data.turns))return;
+ clearTimeout(pending);
+ log.replaceChildren();
+ previous='hello';
  box.value='';
- let message=answers.private;
+ send.disabled=false;
+ bubble(answers.hello);
+ for(const t of e.data.turns)showTurn(t);
+ hints();
+});
+function respond(value,selected){
+ if(!value.trim()||send.disabled)return;
+ box.value='';
+ let id='private';
  try{
-   const id=classify(value);
-   if(Object.hasOwn(answers,id)&&typeof answers[id]==='string'){message=answers[id];topics(id,value)}
- }catch{}
- answer.textContent=message;
- answer.scrollTop=0;
+  id=selected||classify(value);
+  const follow=value.trim().toLowerCase();
+  if(/^(sim|yes|tell me more|more|mais|quero saber mais|continue|e depois)[?!. ]*$/.test(follow)){
+   id=followUp();
+  }
+  if(/^(como funciona|how does it work|como voces fazem isso|how does that work)[?!. ]*$/.test(follow)&&['payment','advice','finance'].includes(previous))id=followUp();
+  if(!known(id))id='fallback';
+ }catch{id='private'}
+ // Mask restricted requests even in the local history.
+ const text=id==='private'?pick('Mensagem protegida','Protected message'):
+   id==='scope'?pick('Pedido fora do escopo','Out-of-scope request'):value.trim();
+ bubble(text,'visitor');
+ choices.replaceChildren();
+ send.disabled=true;
+ const typing=bubble(pick('Hanna está digitando…','Hanna is typing…'),'typing');
+ parent.postMessage({type:'turn',id,text},'*');
+ topics(id,value);
+ pending=setTimeout(()=>{
+  typing.remove();
+  previous=id;
+  bubble(answers[id]);
+  send.disabled=false;
+  hints();
+ },600+Math.floor(Math.random()*901));
  box.focus();
 }
-send.onclick=respond;
-box.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();respond()}};
-window.onpagehide=()=>{box.value='';answer.textContent=answers.hello};
+send.onclick=()=>respond(box.value);
+box.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();respond(box.value)}};
+box.oninput=()=>parent.postMessage('activity','*');
+parent.postMessage('ready','*');
 </script>
 </body></html>

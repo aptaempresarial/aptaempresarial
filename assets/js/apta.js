@@ -2,11 +2,6 @@
 for (const launcher of document.querySelectorAll('.launch')) {
   const dialog = launcher.nextElementSibling;
   const assistant = dialog.querySelector('[data-assistant]');
-  launcher.onclick = () => {
-    assistant.srcdoc = assistant.dataset.assistant;
-    dialog.showModal();
-    dialog.scrollTop = 0;
-  };
   const en = launcher.closest('[lang]').lang === 'en';
   const pick = (pt,english) => en ? english : pt;
   const options = dialog.querySelector('.options');
@@ -37,19 +32,105 @@ for (const launcher of document.querySelectorAll('.launch')) {
     ['prices',pick('Motivo: informações sobre preços','Reason: pricing enquiry')],
     ['team',pick('Motivo: falar com a equipe','Reason: speak to the team')]
   ]);
-  const seen = new Set();
+  const key = 'apta.hanna.v2';
+  const ttl = 30 * 60 * 1000;
+  const empty = () => ({at:0,turns:[],tags:[],excluded:[]});
+  let state = empty(), timer;
+  function persist(){
+    try {sessionStorage.setItem(key,JSON.stringify(state))} catch {}
+    clearTimeout(timer);
+    timer=setTimeout(expire,Math.max(0,ttl-(Date.now()-state.at)));
+  }
+  function reset(){
+    clearTimeout(timer);
+    try {sessionStorage.removeItem(key)} catch {}
+    state=empty();
+    field.value='';
+    reviewing(false);
+    assistant.removeAttribute('srcdoc');
+    if(dialog.open)assistant.srcdoc=assistant.dataset.assistant;
+  }
+  function expire(){
+    if(!state.at)return false;
+    if(Date.now()-state.at>=ttl||Date.now()<state.at){reset();return true}
+    return false;
+  }
+  function restore(){
+    try{
+      const s=JSON.parse(sessionStorage.getItem(key));
+      if(!s)return;
+      if(!Number.isSafeInteger(s.at)||!Array.isArray(s.turns)||s.turns.length>40||
+         !s.turns.every(t=>typeof t.text==='string'&&t.text.length<=220&&typeof t.id==='string'&&/^[a-zA-Z]{1,32}$/.test(t.id))||
+         ![s.tags,s.excluded].every(a=>Array.isArray(a)&&a.length<=labels.size&&a.every(tag=>labels.has(tag))))throw Error();
+      state=s;
+      if(!expire()){
+        field.value=state.tags.map(tag=>labels.get(tag)).join('\n');
+        persist();
+      }
+    }catch{reset()}
+  }
+  function touch(){
+    state.at=Date.now();
+    persist();
+  }
+  launcher.onclick=()=>{
+    expire();
+    if(!assistant.hasAttribute('srcdoc'))assistant.srcdoc=assistant.dataset.assistant;
+    dialog.showModal();
+    dialog.scrollTop=0;
+    assistant.contentWindow.postMessage('scroll','*');
+  };
   const update = () => {
     erase.disabled = !field.value;
     approve.disabled = !field.value.trim() || field.value.length > field.maxLength;
   };
-  field.oninput = update;
-  window.addEventListener('message',event => {
-    if (!dialog.open || !review.hidden || event.source !== assistant.contentWindow ||
-        event.origin !== 'null' || !labels.has(event.data) || seen.has(event.data)) return;
-    seen.add(event.data);
-    const next = [field.value, labels.get(event.data)].filter(Boolean).join('\n');
-    if (next.length <= field.maxLength) field.value = next;
+  field.oninput=()=>{
+    // Never save free-form edits. Deleted categories must not return on navigation.
+    for(const tag of [...state.tags]){
+      if(!field.value.split('\n').includes(labels.get(tag))){
+        state.excluded.push(tag);
+        state.tags.splice(state.tags.indexOf(tag),1);
+      }
+    }
+    touch();
+    update();
+  };
+  window.addEventListener('message',event=>{
+    if(event.source!==assistant.contentWindow||event.origin!=='null'||expire())return;
+    const data=event.data;
+    if(data==='ready'){
+      event.source.postMessage({type:'restore',turns:state.turns},'*');
+      return;
+    }
+    if(!dialog.open||!review.hidden)return;
+    if(data==='activity'){touch();return}
+    if(data?.type==='turn'&&typeof data.text==='string'&&data.text.length<=220&&
+        typeof data.id==='string'&&/^[a-zA-Z]{1,32}$/.test(data.id)){
+      state.turns.push({id:data.id,text:data.text});
+      state.turns=state.turns.slice(-40);
+      touch();
+      return;
+    }
+    if(!labels.has(data)||state.tags.includes(data)||state.excluded.includes(data))return;
+    const next=[field.value,labels.get(data)].filter(Boolean).join('\n');
+    if(next.length<=field.maxLength){
+      state.tags.push(data);
+      field.value=next;
+      touch();
+    }
   });
+  dialog.querySelector('.restart').onclick=reset;
+  document.addEventListener('visibilitychange',expire);
+  window.addEventListener('pageshow',e=>{if(e.persisted)restore()});
+  window.addEventListener('pagehide',()=>{
+    clearTimeout(timer);
+    dialog.close();
+    assistant.removeAttribute('srcdoc');
+    state=empty();
+    field.value='';
+    reviewing(false);
+  });
+  restore();
   function reviewing(active) {
     review.hidden = !active;
     options.hidden = active;
@@ -58,8 +139,9 @@ for (const launcher of document.querySelectorAll('.launch')) {
   }
   open.onclick = () => {reviewing(true); field.focus()};
   review.querySelector('.back').onclick = () => {reviewing(false); open.focus()};
-  erase.onclick = () => {field.value = ''; update(); field.focus()};
+  erase.onclick = () => {field.value = ''; field.oninput(); field.focus()};
   function continueToWhatsApp(text) {
+    if(expire())return;
     const url = new URL('https://wa.me/5547991207077');
     if (text) url.searchParams.set('text',text);
     window.open(url.href,'_blank','noopener,noreferrer');
@@ -70,15 +152,7 @@ for (const launcher of document.querySelectorAll('.launch')) {
     if (!approve.disabled) continueToWhatsApp(field.value.trim());
   };
   review.querySelector('.skip').onclick = () => continueToWhatsApp('');
-  const clear = () => {
-    assistant.removeAttribute('srcdoc');
-    field.value = '';
-    seen.clear();
-    reviewing(false);
-  };
-
-  dialog.addEventListener('close', clear);
-  window.addEventListener('pagehide', () => {dialog.close(); clear()});
+  dialog.addEventListener('close',()=>reviewing(false));
   dialog.querySelector('.close').onclick = () => dialog.close();
   dialog.querySelectorAll('a').forEach(a => a.addEventListener('click', () => dialog.close()));
   dialog.addEventListener('click', e => {

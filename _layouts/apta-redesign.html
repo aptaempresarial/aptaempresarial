@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="index,follow">
 <title>{{ page.title }} | Apta Empresarial</title>
-<link rel="stylesheet" href="/assets/css/apta-redesign.css">
-<script defer src="/assets/js/apta.js"></script>
+<link rel="stylesheet" href="/assets/css/apta-redesign.css?v=chat2">
+<script defer src="/assets/js/apta.js?v=chat2"></script>
 {% if page.privacy_page %}<link rel="stylesheet" href="/assets/css/privacy.css">{% endif %}
 </head>
 <body id="top">
@@ -30,10 +30,11 @@
 <button type="button" class="launch" aria-haspopup="dialog" aria-label="{{ page.hanna }}">
 <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7"><path d="M4 18V22L10 19H18Q22 19 22 15V7Q22 3 18 3H6Q2 3 2 7V15Q2 17 4 18Z"/><path d="M7 9H17M7 13H14"/></svg>Hanna</button>
 <dialog aria-label="{{ page.hanna }}">
-<div class="ribbon"><button type="button" class="close" aria-label="{{ page.close }}">×</button><strong>{{ page.hanna }}</strong></div>
+<div class="ribbon"><button type="button" class="close" aria-label="{% if page.lang == "en" %}Minimize{% else %}Minimizar{% endif %}">−</button><strong>{{ page.hanna }}</strong></div>
 <div class="options">
+<button type="button" class="restart">{% if page.lang == "en" %}Clear chat{% else %}Limpar conversa{% endif %}</button>
 <b>{% if page.lang == "en" %}Automated support{% else %}Atendimento automatizado{% endif %}</b>
-<p>{% if page.lang == "en" %}No chat history. Please keep personal and financial details private.{% else %}Sem histórico de conversa. Não informe dados pessoais ou financeiros.{% endif %}</p>
+<p>{% if page.lang == "en" %}Temporary chat in this tab. Please keep personal and financial details private.{% else %}Conversa temporária nesta aba. Não informe dados pessoais ou financeiros.{% endif %}</p>
 {% capture local_assistant %}{% include hanna.html %}{% endcapture %}
 <iframe sandbox="allow-scripts" referrerpolicy="no-referrer" title="{{ page.hanna }}" data-assistant="{{ local_assistant | escape }}"></iframe>
 <a href="{{ page.home }}#solutions">{{ page.solutions }} →</a>
