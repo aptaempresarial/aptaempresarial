@@ -182,7 +182,7 @@ function respond(value,selected){
   bubble(answers[id]);
   send.disabled=false;
   hints();
- },600+Math.floor(Math.random()*901));
+ },Math.min(12000,Math.max(900,Math.round(350+Array.from(answers[id]).length/(12+Math.random()*8)*1000))));
  box.focus();
 }
 send.onclick=()=>respond(box.value);
